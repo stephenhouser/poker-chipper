@@ -1,0 +1,20 @@
+partdown 2
+part "Divider" {
+  material "Walnut plywood" (density: 0.00062 g/mm3)
+  color "#8f5f3e"
+  made by saw then cnc_router then coat
+  or made by saw then router then drill
+  param ply: length = 18.256 in 12..20 "Plywood thickness, 23/32 in"
+  // Parts the chips from the control side, and carries the window's other edge.
+  sketch outline_side on yz(231.775) { outline = polygon([[-59.363, 0], [108, 0], [108, 360.0], [4.115, 360.0]]) }
+  panel = extrude(outline_side, ply)
+  frame left_face = place(origin: [231.775, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  // Matches the groove in the left side.
+  sketch groove_side on left_face { groove = slot(from: [31.987, 95.078], to: [-22.803, 405.805], width: 6.6) }
+  window_groove = cut(groove_side, depth: 9.5)
+  // All the wires pass to the electronics through this notch, at the floor behind the housings.
+  // why: it is open at the bottom, so the cabinet lifts off without unthreading a cable.
+  sketch wire_side on yz(231.775) { wire_notch = rect(28, 36, center: [96, 16], corner: [0, 0, 0, 5]) }
+  wire_way = cut(wire_side, depth: 60, both: true)
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

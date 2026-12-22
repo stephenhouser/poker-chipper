@@ -1,26 +1,42 @@
 {
  "title": "Build it",
- "about": "Print, cut, wire and assemble the dispenser",
+ "about": "Print, cut, wire and assemble the dispenser and its cabinet",
  "show": "build",
  "format": "2.118",
  "buy": [
   {
-   "name": "6 mm aluminium plate",
-   "note": "6061, at least 460 × 285 mm and {base.thick as length} thick",
-   "count": 1
+   "name": "3/4 in walnut plywood",
+   "note": "One 2 x 4 ft sheet. It makes the base, sides and divider. Measure it: this design uses {side_left.ply as length (mm):1}, which is 23/32 in, and the grooves and screws follow. For the base it has to be 18 to 19 mm."
+  },
+  {
+   "name": "1/2 in birch plywood",
+   "note": "One 2 x 4 ft sheet, for the back"
+  },
+  {
+   "name": "1/4 in (6 mm) birch plywood",
+   "note": "One 1 x 2 ft piece, for the control panel, with a 9-1/4 x 8-1/4 in piece left over for the drilling template"
+  },
+  {
+   "name": "1/4 in clear cast acrylic",
+   "note": "One 24 x 48 in sheet, for the window, the lid and the two side panes"
+  },
+  {
+   "name": "1x3 poplar board",
+   "note": "4 ft, for the tube brace, brace blocks, cleats and lid rests"
+  },
+  {
+   "name": "Wood glue"
+  },
+  {
+   "name": "Clear finish, and paint for the control panel"
   },
   {
    "name": "PETG filament",
-   "note": "About {(col_1.module.grams + col_1.hood.grams + col_1.band.grams + col_1.pusher.grams) * 8 + (col_1.mount.grams + col_1.arm.grams) * 7 + col_8.mount_9g.grams + col_8.arm_9g.grams + col_1.clip.grams * 8 + shallow_left.grams + shallow_right.grams + bay_left.grams + bay_right.grams + cradle.grams + power_tray.grams as mass}, plus some spare"
+   "note": "About {(col_1.module.grams + col_1.hood.grams + col_1.band.grams + col_1.pusher.grams) * 8 + (col_1.mount.grams + col_1.arm.grams) * 7 + col_8.mount_9g.grams + col_8.arm_9g.grams + col_1.clip.grams * 8 + shallow_left.grams + shallow_right.grams + cradle.grams + power_tray.grams as mass}, plus some spare"
   },
   {
    "name": "M3 heat-set inserts",
-   "note": "For 68 holes of 4 mm, up to 7 mm long. Buy a few spare."
-  },
-  {
-   "name": "M3 screws for the case's brace",
-   "note": "6 mm longer than your brace is thick",
-   "count": 8
+   "note": "For 60 holes of 4 mm, up to 7 mm long. Buy a few spare."
   },
   {
    "name": "12 V power supply",
@@ -42,7 +58,7 @@
   },
   {
    "name": "Hookup wire",
-   "note": "0.75 mm² for the 12 V lead, thinner for the 5 V and signal wires"
+   "note": "0.75 mm² for the 12 V lead, thinner for the 5 V and signal wires. Leave 300 mm spare on the two from the jack, with a plug-in connector."
   },
   {
    "name": "Cable ties"
@@ -52,11 +68,6 @@
   },
   {
    "name": "600 and 1500 grit wet-and-dry paper"
-  },
-  {
-   "name": "8-channel analog multiplexer board",
-   "note": "74HC4051 or 74HC4067 type, 3.3 V. It reads all eight chip sensors on one analog pin.",
-   "count": 1
   },
   {
    "name": "Resistors",
@@ -72,22 +83,30 @@
   },
   {
    "name": "Hot glue"
+  },
+  {
+   "name": "Double-sided foam tape",
+   "note": "For the multiplexer board"
   }
  ],
  "tools": [
   "3D printer",
   "Fine-tooth band saw",
   "Drill press",
-  "2.5, 3.3, 3.4 and 4.2 mm drill bits",
+  "2.5, 3.6, 4, 4.5 and 11.5 mm drill bits, and 3/32 in",
   "90° countersink",
-  "M3, M4 and M5 taps",
   "Soldering iron with an insert tip",
   "2 mm hex key",
   "Small screwdriver",
   "Multimeter",
   "Files",
   "Safety glasses",
-  "Hot glue gun"
+  "Hot glue gun",
+  "Table saw",
+  "CNC router, or a hand router with a straight edge",
+  "1/4 in and 1/8 in straight bits",
+  "Clamps",
+  "1 in, 20 mm and 3/4 in Forstner bits"
  ],
  "before": [
   {
@@ -100,32 +119,6 @@
   }
  ],
  "making": [
-  {
-   "parts": [
-    "base.part"
-   ],
-   "steps": [
-    {
-     "title": "Cut the plate to size",
-     "note": "Leave the film on. Cut the rectangle and round the corners with a file.",
-     "by": "saw",
-     "with": "band",
-     "from": "x"
-    },
-    {
-     "title": "Drill and countersink from below",
-     "note": "Clamp the plate and wear glasses. Drill the six foot holes 3.3 mm, the four along the back edge 4.2 mm, the two inside the front corners of the middle 2.5 mm, and the rest 3.4 mm. Countersink only the 3.4 mm ones, until a screw head sits flush. Twelve of those stay empty: they are for the tall base, if you add it later.",
-     "by": "drill",
-     "with": "machine",
-     "from": "-z"
-    },
-    {
-     "title": "Tap the plain holes",
-     "by": "thread",
-     "note": "M4 for the six feet, M3 for the two 2.5 mm holes, and M5 along the back edge, for a chip sorter later. Deburr every hole on both sides."
-    }
-   ]
-  },
   {
    "parts": [
     "tube.part",
@@ -145,6 +138,159 @@
     {
      "title": "Smooth every cut edge",
      "note": "Sand wet with 600 grit, then 1500, until no edge can catch a chip or a finger."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cab_side_left.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut the outline and the opening",
+     "note": "Clamp the outside face up. Leave a few tabs in the opening, then sand them off. The front edge leans back 10 degrees. Inside corners need a 1/4 in bit or smaller.",
+     "by": "cut",
+     "with": "router"
+    },
+    {
+     "title": "Cut the pane's pocket",
+     "note": "In the same setup, so it lines up with the opening: {side_left.pocket as length (mm):2} deep, all round. Try your own acrylic in it. It should sit just below the wood. Drill the six 3/32 in pilots too, no more than 3/8 in into the wood.",
+     "by": "mill",
+     "with": "router",
+     "from": [
+      "-x"
+     ]
+    },
+    {
+     "title": "Turn it over and cut the window groove",
+     "note": "On the inside face: {side_left.ply / 2 + 0.4 as length (mm):1} deep and 6.6 mm wide, leaning with the front edge. Try your acrylic in a scrap groove first. It should slide freely.",
+     "by": "mill",
+     "with": "router",
+     "from": [
+      "+x"
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cab_side_right.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut the outline and the opening",
+     "note": "Clamp the outside face up. Leave a few tabs in the opening, then sand them off. The front edge leans back 10 degrees. Inside corners need a 1/4 in bit or smaller. This side is the other hand: its pocket faces right.",
+     "by": "cut",
+     "with": "router"
+    },
+    {
+     "title": "Cut the pane's pocket",
+     "note": "In the same setup, so it lines up with the opening: {side_left.pocket as length (mm):2} deep, all round. Try your own acrylic in it. It should sit just below the wood. Drill the six 3/32 in pilots too, no more than 3/8 in into the wood.",
+     "by": "mill",
+     "with": "router",
+     "from": [
+      "+x"
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cab_divider.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut the divider",
+     "note": "Its groove faces left and matches the left side's exactly. Lay the two grooves edge to edge to check.",
+     "by": "cut",
+     "with": "router"
+    },
+    {
+     "title": "Cut the groove and the wire notch",
+     "by": "mill",
+     "from": [
+      "-x"
+     ],
+     "note": "The notch at the floor lets the cabinet lift off over the cables.",
+     "with": "router"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cab_base.part",
+    "cab_back.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut the base and the back",
+     "note": "Straight cuts on a table saw. Round the base's two front corners. On the base's top face, draw a line from front to back, {-cabinet_base.xmin as length (mm):1} from its left end. That is the middle of the machine.",
+     "by": "saw",
+     "with": "circular"
+    },
+    {
+     "title": "Drill the base through a template",
+     "note": "First cut the drilling template on the CNC, from its own drawing: 236 x 208 mm, in 6 mm scrap. It holds the pattern for half the base. On the line, drill two 4 mm holes 5 mm deep, 80 mm and 180 mm in from the base's back edge, and stand a 4 mm dowel in each. Drop the template over them with its holes to the right, clamp it, and drill its 22 holes through with a 3.6 mm bit into scrap. Turn it over on the same pins for the left half. Then set the cradle and the power tray in place behind the panel, mark their eight holes, and drill those. Drill the nine 4.5 mm holes for the uprights last.",
+     "by": "drill",
+     "with": "cordless"
+    },
+    {
+     "title": "Countersink the base from below",
+     "note": "Until each screw head sits just below the wood. Try a screw in a housing: it has to pull tight before it bottoms. If your plywood is under 18 mm, grind a little off the screws' ends.",
+     "by": "drill",
+     "with": "cordless",
+     "from": "-z"
+    },
+    {
+     "title": "Drill the back",
+     "note": "Nine 4.5 mm screw holes, eight 14 mm holes that a hex key reaches the tube clips through, and six 3/4 in vents. For the jack, a 20 mm recess 6 mm deep, then 11.5 mm right through.",
+     "by": "drill",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cab_window.part",
+    "cab_lid.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut the window and lid",
+     "note": "Leave the film on. Cut the lid's two 1 in finger holes. Sand and polish every edge, most of all the window's lower one, since hands come near it."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cab_side_pane.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut the two side panes",
+     "note": "Both are the same, so one program does both. Use cast acrylic and a sharp single-flute bit. The screw holes are 4.4 mm, wider than the screws, so the panes can move without cracking. Polish the edges and leave the film on."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cab_brace.part",
+    "cab_block.part",
+    "cab_cleat.part",
+    "cab_lid_rest.part",
+    "cab_panel.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut the small parts",
+     "note": "All eight clip holes in the brace are 56 mm apart.",
+     "by": "saw",
+     "with": "circular"
+    },
+    {
+     "title": "Drill the small parts",
+     "by": "drill",
+     "with": "cordless"
     }
    ]
   }
@@ -888,15 +1034,15 @@
   },
   {
    "title": "Chain the servo cables",
-   "note": "Work upside down, with the housings side by side. Run each cable through the small windows in the housings to the next servo, 1 to 7. Lead the long cable from servo 1, the small servo's lead with its extension, and every receiver's wire out of the slots at the back, clear of the servo horns. Also run a wire for each emitter: in at the back slot, through the servo bay, and up out of the hole in the side wall's top, with 80 mm to spare.",
+   "note": "Work upside down, with the housings side by side. Run each cable through the small windows in the housings to the next servo, 1 to 7. Lead the long cable, the small servo's lead with its extension, and every receiver's wire out of the slots at the back, clear of the servo horns. They run along the floor behind the housings to the electronics on the right. Also run a wire for each emitter: in at the back slot, through the servo bay, and up out of the hole in the side wall's top, with 80 mm to spare.",
    "show": [
     "col_1.module",
     "col_2.module"
    ]
   },
   {
-   "title": "Screw the housings to the plate",
-   "note": "Set the plate on the upturned housings with no cable under an edge, then turn it all over together. Four screws each, from under the plate. Start all of them before you tighten any.",
+   "title": "Screw the housings to the base",
+   "note": "Set the base on the upturned housings with no cable under an edge, then turn it all over together. Four {housing_screws.length as length (mm):0} screws each, from under the base. Start all of them before you tighten any.",
    "moves": [
     {
      "add": [
@@ -909,12 +1055,12 @@
       "col_7.module",
       "col_8.module"
      ],
-     "on": "base",
+     "on": "cabinet_base",
      "from": "+z"
     },
     {
-     "add": "screws_g",
-     "on": "base",
+     "add": "housing_screws",
+     "on": "cabinet_base",
      "from": "-z",
      "by": "screw"
     }
@@ -929,16 +1075,12 @@
       "shallow_left",
       "shallow_right"
      ],
-     "on": "base",
+     "on": "cabinet_base",
      "from": "+z"
     },
     {
-     "add": [
-      "screws_c",
-      "screws_d",
-      "screws_m"
-     ],
-     "on": "base",
+     "add": "tray_screws",
+     "on": "cabinet_base",
      "from": "-z",
      "by": "screw"
     }
@@ -946,11 +1088,11 @@
   },
   {
    "title": "Mount the boards",
-   "note": "Load your program on the controller first. Tie the bus adapter and the 5 V converter to their tray.",
+   "note": "Load your program on the controller first. Tie the bus adapter and the 5 V converter to their tray, and tape the multiplexer down in front of the cradle.",
    "moves": [
     {
      "add": "cradle",
-     "on": "base",
+     "on": "cabinet_base",
      "from": "+z"
     },
     {
@@ -960,7 +1102,7 @@
     },
     {
      "add": "power_tray",
-     "on": "base",
+     "on": "cabinet_base",
      "from": "+z"
     },
     {
@@ -972,22 +1114,15 @@
      "from": "+z"
     },
     {
-     "add": "screws_f",
-     "on": "base",
+     "add": "board_screws",
+     "on": "cabinet_base",
      "from": "-z",
      "by": "screw"
-    }
-   ]
-  },
-  {
-   "title": "Screw in the rubber feet",
-   "note": "No stud may come through the top of the plate.",
-   "moves": [
+    },
     {
-     "add": "rubber_feet",
-     "on": "base",
-     "from": "-z",
-     "by": "screw"
+     "add": "mux",
+     "on": "cabinet_base",
+     "from": "+z"
     }
    ]
   },
@@ -1406,7 +1541,7 @@
   },
   {
    "title": "Slide a clip onto each tube",
-   "note": "From the top, flat pad to the back. When it is in your case, screw each pad to a brace that leans back 10 degrees like the tubes. Without a brace, take care not to knock the tubes.",
+   "note": "From the top, flat pad to the back. The pads screw to the brace in the cabinet. Until then, take care not to knock the tubes.",
    "moves": [
     {
      "add": [
@@ -1430,11 +1565,11 @@
   },
   {
    "title": "Fit the power jack",
-   "note": "Solder its leads before you push it into the back of the bay.",
+   "note": "In the back panel, from outside, nut inside. Solder its leads first. Only the 12 V supply plugs in here: keep mains out of the cabinet.",
    "moves": [
     {
-     "add": "jack",
-     "on": "bay_right",
+     "add": "cabinet_jack",
+     "on": "back",
      "from": "+y"
     }
    ]
@@ -1472,28 +1607,210 @@
    ]
   },
   {
-   "title": "Close the electronics bay",
-   "note": "Unplug the power first, and tuck the wires in.",
+   "title": "Stand up the cabinet",
+   "note": "The machine is already on the base. Lay the cables flat along the back, under the divider's notch. Stand the two sides and the divider in place and dry-fit the window, to check that it slides. Then three screws go up into each, with 3/32 in pilots and no glue, so the cabinet can come off again. Finish the wood and paint the panel before this.",
    "moves": [
     {
-     "add": [
-      "bay_left",
-      "bay_right"
-     ],
-     "on": "base",
+     "add": "side_left",
+     "on": "cabinet_base",
      "from": "+z"
     },
     {
-     "add": "screws_e",
-     "on": "base",
+     "add": "divider",
+     "on": "cabinet_base",
+     "from": "+z"
+    },
+    {
+     "add": "side_right",
+     "on": "cabinet_base",
+     "from": "+z"
+    },
+    {
+     "add": "upright_screws",
+     "on": "cabinet_base",
      "from": "-z",
      "by": "screw"
     }
    ]
   },
   {
+   "title": "Add the cleats and feet",
+   "note": "The two cleats stand 6 mm behind the front edges, so the panel sits flush. The feet go on the small marks.",
+   "moves": [
+    {
+     "add": "cleat_left",
+     "on": "divider",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "cleat_right",
+     "on": "side_right",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "cabinet_feet",
+     "on": "cabinet_base",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Brace the tubes",
+   "note": "Screw the clips to the brace first. Then clamp the two blocks in front of its ends, against the left side and the divider, notches toward the tubes, and glue them there. That way they take the tubes' real lean. Then drive the four end screws. Last, glue the two lid rests on, level with the divider.",
+   "moves": [
+    {
+     "add": "brace",
+     "on": "col_1.clip",
+     "from": [
+      0,
+      0.9848,
+      -0.1736
+     ]
+    },
+    {
+     "add": "clip_screws",
+     "on": "brace",
+     "from": [
+      0,
+      0.9848,
+      -0.1736
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "block_left",
+     "on": "side_left",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "glue": true
+    },
+    {
+     "add": "block_right",
+     "on": "divider",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "glue": true
+    },
+    {
+     "add": "brace_screws",
+     "on": "brace",
+     "from": [
+      0,
+      0.9848,
+      -0.1736
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "rest_left",
+     "on": "side_left",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "rest_right",
+     "on": "side_right",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Drop in the window",
+   "note": "From the top, down both grooves, until it rests on their round ends. Peel the film first.",
+   "moves": [
+    {
+     "add": "window",
+     "on": "side_left",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Screw in the side panes",
+   "note": "From outside, after the finish has dried. Peel the film, set each pane in its pocket, and turn the six screws by hand until they just touch. Too tight can crack the acrylic. Take them out the same way to clean.",
+   "moves": [
+    {
+     "add": "pane_left",
+     "on": "side_left",
+     "from": "-x"
+    },
+    {
+     "add": "pane_screws_left",
+     "on": "pane_left",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "pane_right",
+     "on": "side_right",
+     "from": "+x"
+    },
+    {
+     "add": "pane_screws_right",
+     "on": "pane_right",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the blank control panel",
+   "note": "Four screws. Later, cut a new panel for buttons and a screen. The electronics are right behind it.",
+   "moves": [
+    {
+     "add": "panel",
+     "on": "cleat_left",
+     "from": [
+      0,
+      -0.9848,
+      0.1736
+     ]
+    },
+    {
+     "add": "panel_screws",
+     "on": "panel",
+     "from": [
+      0,
+      -0.9848,
+      0.1736
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the back",
+   "note": "Join the jack's connector as the back goes on, and trap no cable behind the housings. Drill 2.5 mm pilots, so the plywood edges don't split.",
+   "moves": [
+    {
+     "add": "back",
+     "on": "side_left",
+     "from": "+y"
+    },
+    {
+     "add": "back_screws",
+     "on": "back",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
    "title": "Load the chips",
-   "note": "Unplug it first. Pay out ten chips a tube, then fill up to {col_1.tube.chips} a tube. In the $20 column, stop at {main.test_chips} while it has the small servo.",
+   "note": "Unplug it first. With the lid off, fill from above. For easier reach, lift the window out too. Pay out ten chips a tube, then fill up to {col_1.tube.chips} a tube. In the $20 column, stop at {main.test_chips} while it has the small servo.",
    "moves": [
     {
      "add": [
@@ -1531,6 +1848,25 @@
       0.9848
      ]
     }
+   ]
+  },
+  {
+   "title": "Set the lid on",
+   "note": "It rests on the window, the divider and two small rests, and nothing holds it down. Lift it off by the two finger holes. Take the lid off and the chips out before you move the cabinet, and lift it by the base, never by the tray or the tubes. The cabinet is thin and tall, so stand it against a wall, or screw it to the table through the base.",
+   "moves": [
+    {
+     "add": "lid",
+     "on": "divider",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "For repairs: lift the cabinet off",
+   "note": "Unplug it, and take out the chips and the lid. Undo the eight clip screws through the holes in the back, and the nine screws under the base. Then two people lift the whole cabinet a little, part the jack's connector, and lift it up and slightly back, along the tubes. The machine stays on its base with everything in reach. To take out one column, undo its four screws from below too.",
+   "show": [
+    "cabinet_base",
+    "col_1.module"
    ]
   }
  ]

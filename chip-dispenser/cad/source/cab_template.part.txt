@@ -1,0 +1,19 @@
+partdown 2
+part "Drilling template" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  color "#d9b98a"
+  made by cnc_router
+  or made by print, material "PLA"
+  param thick: length = 6 in 5..12 "Thickness"
+  // Guides the drill for half the base. Turned over on the same two pins, it does the other half.
+  // why: the pattern is the same on both sides of the middle, so one small template fits any CNC bed.
+  sketch plan on xy { outline = rect(236, 208, center: [108, -6], corner: 4) }
+  plate = extrude(plan, thick)
+  sketch pin_plan on plate.top { pins = repeat(circle(d: 4), at: [[0, -60], [0, 40]]) }
+  pin_holes = cut(pin_plan)
+  let col = formula(t, is: 56 * t + 28)
+  sketch housing_plan on plate.top { housing_guides = repeat(circle(d: 3.6), at: plot(t, from: 0, to: 15, count: 16, at: [col(floor(t / 4)) - 20.6 + 41.2 * (t - 2 * floor(t / 2)), -18.5 + 102.5 * (floor(t / 2) - 2 * floor(t / 4))])) }
+  housing_guides = cut(housing_plan)
+  sketch tray_plan on plate.top { tray_guides = repeat(circle(d: 3.6), at: [[28, -36], [112, -36], [168, -36], [28, -97], [112, -97], [168, -97]]) }
+  tray_guides = cut(tray_plan)
+}

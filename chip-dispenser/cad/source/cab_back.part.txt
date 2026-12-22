@@ -1,0 +1,28 @@
+partdown 2
+part "Cabinet back" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  color "#d9b98a"
+  made by saw then drill
+  or made by saw then cnc_router
+  param thick: length = 11.9 in 6..19 "Plywood thickness, 15/32 in"
+  // Stands on the base and closes the cabinet just behind the housings, with room for the cables between them.
+  frame rear = place(origin: [0, 108, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch face_plan on rear { outline = rect(633.412, 368.65, center: [-66.675, 184.325]) }
+  panel = extrude(face_plan, thick)
+  frame outside = place(origin: [0, 108 + thick, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  // The 12 V jack sits in this recess, so its nut can grip thinner wood.
+  sketch jack_plan on outside { jack_recess = circle(d: 20, center: [-308, 42]) }
+  recess = cut(jack_plan, depth: 6)
+  sketch barrel_plan on outside { jack_hole = circle(d: 11.4, center: [-308, 42]) }
+  jack_hole = cut(barrel_plan)
+  // Vents behind the electronics, low and high. None behind the tubes, to keep room light off the chip sensors.
+  sketch vent_plan on outside { vents = repeat(circle(d: 19), at: grid(center: [-307.6, 210], count: [3, 2], step: [32, 230])) }
+  vent_holes = cut(vent_plan)
+  screw_holes = hole(outside, at: [[240.9, 25], [240.9, 185], [240.9, 340], [-240.9, 60], [-240.9, 200], [-240.9, 335], [-374.25, 25], [-374.25, 185], [-374.25, 340]], d: 4.5)
+  // A hex key reaches the eight clip screws through these, so the back can stay on.
+  sketch key_plan on outside { keys = repeat(circle(d: 14), at: plot(t, from: 0, to: 7, count: 8, at: [56 * t - 196, 296.4])) }
+  key_holes = cut(key_plan)
+  frame heads = axis(screw_holes, at: panel.end)
+  frame jack_at = place(origin: [308, 102 + thick, 42], z: [0, 1, 0], x: [1, 0, 0])
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

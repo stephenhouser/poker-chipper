@@ -1,0 +1,14 @@
+partdown 2
+part "Window" {
+  material "Acrylic" (density: 0.00119 g/mm3)
+  color "#cfe6ee"
+  made by saw then cnc_router then "polish"
+  or made by saw then "polish"
+  param thick: length = 5.9 in 5..6.2 "Thickness, 1/4 in cast acrylic"
+  frame face_at = place(origin: [0, -53.0345, -7.3024], z: [0, -0.984808, 0.173648], x: [1, 0, 0])
+  // Reaches the lid. Its lower edge clears the chips as they tip into the tray.
+  // why: it hangs just in front of the tube holders, so a hand cannot come up behind it.
+  sketch face_plan on face_at { outline = rect(479.425, 269.875, center: [0, 237.9375]) }
+  pane = extrude(face_plan, thick, down: true)
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

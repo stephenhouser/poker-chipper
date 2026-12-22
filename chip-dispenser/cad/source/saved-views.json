@@ -1,1 +1,1 @@
-{"views": [{"name": "Exploded", "explode": 0.5}, {"name": "Chip sensor", "look": "right", "section": {"axis": "x", "at": 0.108}}, {"name": "Chips showing", "look": "front", "ghost": true}]}
+{"views": [{"name": "Side cutaway", "look": "right", "section": {"axis": "x", "at": 0.45}}, {"name": "Exploded", "explode": 0.6}, {"name": "Chips showing", "look": "front", "ghost": true}]}

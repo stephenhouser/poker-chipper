@@ -1,0 +1,11 @@
+partdown 2
+part "Panel cleat" {
+  material "Poplar" (density: 0.00046 g/mm3)
+  color "#cdb98c"
+  made by saw
+  // One stands each side of the control panel, behind it.
+  frame back_of_panel = place(origin: [0, -54.5117, -7.0419], z: [0, 0.984808, -0.173648], x: [-1, 0, 0])
+  sketch plan on back_of_panel { outline = rect(12.7, 356, center: [0, 189]) }
+  stick = extrude(plan, 19.05)
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

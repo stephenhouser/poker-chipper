@@ -1,0 +1,25 @@
+partdown 2
+part "Right side frame" {
+  material "Walnut plywood" (density: 0.00062 g/mm3)
+  color "#8f5f3e"
+  made by cnc_router then coat
+  or made by saw then router then coat
+  param ply: length = 18.256 in 17..20 "Plywood thickness, 23/32 in"
+  param pocket: length = 6.35 in 3..7 "Depth of the pane's pocket"
+  // An open frame that stands on the base. Its front edge leans back 10 degrees, close in front of the tubes.
+  // why: the sides carry the lean of the window and the control panel, so keep that edge where it is.
+  sketch outline_side on yz(365.125) { outline = polygon([[-59.363, 0.000], [108.000, 0.000], [108.000, 368.650], [5.640, 368.650]], corner: [0, 0, 0, 10]) }
+  panel = extrude(outline_side, ply)
+  frame outside = place(origin: [365.125 + ply, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  // The opening, onto the control side.
+  sketch opening_side on outside { opening = polygon([[-21.403, 31.000], [77.000, 31.000], [77.000, 337.000], [32.553, 337.000]], corner: [10, 10, 10, 10]) }
+  opening_cut = cut(opening_side)
+  // The acrylic sits in this pocket, just below the wood's outside face.
+  sketch pocket_side on outside { pane_pocket = polygon([[-38.088, 17.000], [91.000, 17.000], [91.000, 351.000], [20.805, 351.000]], corner: 3.5) }
+  pocket_cut = cut(pocket_side, depth: pocket)
+  // Pilots for the six brass screws. They stop inside the wood.
+  sketch pilot_side on outside { pilots = repeat(circle(d: 2.2), at: [[-29.746, 24.000], [84.000, 24.000], [84.000, 344.000], [26.679, 344.000], [-1.533, 184.000], [84.000, 184.000]]) }
+  pane_pilots = cut(pilot_side, depth: pocket + 10.4)
+  frame pane_at = place(origin: [365.125 + ply - pocket, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

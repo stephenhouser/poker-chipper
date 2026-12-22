@@ -1,0 +1,14 @@
+partdown 2
+part "Clear lid" {
+  material "Acrylic" (density: 0.00119 g/mm3)
+  color "#cfe6ee"
+  made by saw then drill then "polish"
+  or made by cnc_router then "polish"
+  param thick: length = 5.9 in 5..6.2 "Thickness, 1/4 in cast acrylic"
+  // Lifts straight off to fill the tubes. A chip sorter can take its place later.
+  sketch plan on xy(360) { outline = rect(594.5, 101.6, center: [66.675, 56.2], corner: 3) }
+  pane = extrude(plan, thick)
+  // why: 1 in finger holes, too small for a chip to drop through.
+  finger_holes = hole(pane.top, at: [[36.675, 84], [96.675, 84]], d: 25.4)
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

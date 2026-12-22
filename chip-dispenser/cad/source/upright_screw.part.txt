@@ -1,0 +1,11 @@
+partdown 2
+part "Upright screw" {
+  material "360 brass"
+  color "#d3a94a"
+  bought
+  designation "#8 x {length:inch} in countersunk wood screw"
+  param length: length = 31.75 in 25.4..34 "Length"
+  sketch half_section on xz { half = polygon([[0, 0], [4, 0], [1.2, -2.8], [1.2, -length], [0, -length]]) }
+  body = revolve(half_section, axis: y)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

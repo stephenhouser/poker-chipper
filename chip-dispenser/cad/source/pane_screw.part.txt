@@ -1,0 +1,16 @@
+partdown 2
+part "Pane screw" {
+  material "360 brass"
+  color "#d3a94a"
+  bought
+  designation "#6 x {length:inch} in brass pan head wood screw"
+  param length: length = 15.875 in 12.7..19.05 "Length"
+  sketch head_plan on xy { head = circle(d: 6.9) }
+  head = extrude(head_plan, 2.1)
+  round_top = fillet(edges(head.end), 1.2)
+  sketch drive_plan on xy(2.1) { cross = rect(3.8, 0.9) + rect(0.9, 3.8) }
+  drive = cut(drive_plan, depth: 1.1)
+  sketch shank_plan on xy { shank = circle(d: 2.1) }
+  shank = extrude(shank_plan, length, down: true)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

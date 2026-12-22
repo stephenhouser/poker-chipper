@@ -1,0 +1,14 @@
+partdown 2
+part "Sensor multiplexer" {
+  color "#8a4f8f"
+  mass 4 g
+  bought
+  designation "8 or 16-channel analog multiplexer board, 3.3 V (74HC4051 or 74HC4067 type)"
+  // rough: outline 41 x 18 is assumed; measure yours. Foam tape holds it down.
+  sketch board_plan on xy { outline = rect(41, 18, corner: 1) }
+  board = extrude(board_plan, 1.6)
+  sketch chip_plan on board.top { chip_block = rect(15, 7.5) }
+  chip = extrude(chip_plan, 2.2)
+  color chip "#555555"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

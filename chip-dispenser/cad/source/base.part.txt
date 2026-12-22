@@ -1,15 +1,16 @@
 partdown 2
-part "Base plate" {
-  material "6061-T6"
-  color "#b9bec3"
-  made by saw then drill then thread
-  or made by cnc_router, material "Birch plywood"
-  or made by waterjet
+part "Machine deck" {
+  material "Baltic birch plywood" (density: 0.00068 g/mm3)
+  color "#d9b98a"
+  made by saw then drill
+  or made by cnc_router
+  or made by saw then drill, material "6061-T6"
   param columns: count = 8 in 4..12 "Number of columns"
   param thick: length = 6 in 6..12 "Thickness"
   let half = columns * 56 / 2
   let col = formula(t, is: 56 * t - half + 28)
-  // One flat plate ties all the columns, the tray and the bay together.
+  // One flat deck ties all the columns, the tray and the bay together. It slides out of the cabinet as one unit.
+  // why: keep it 6 mm. The M3 x 12 screws from below are made for that thickness.
   sketch plan on xy { outline = rect(columns * 56 + 8, 281, center: [0, 25.5], corner: 8) }
   plate = extrude(plan, thick, down: true)
   // Each housing is held by four screws from below.
@@ -22,11 +23,11 @@ part "Base plate" {
   tray_front = hole(plate.bottom, at: mirrored(plot(t, from: 2, to: columns / 2 - 1, count: columns / 2 - 2, at: [56 * t, 97]), across: y), d: 3.4, countersink_d: 6.6)
   bay_holes = hole(plate.bottom, at: mirrored([[28, -101], [half - 28, -101], [28, -139], [half - 28, -139]], across: y), d: 3.4, countersink_d: 6.6)
   board_holes = hole(plate.bottom, at: [[-152, -107], [-72, -107], [-152, -133], [-72, -133], [56, -109], [112, -109], [56, -131], [112, -131]], d: 3.4, countersink_d: 6.6)
-  foot_holes = hole(plate.bottom, at: [[28 - half, 75], [half - 28, 75], [28 - half, -120], [half - 28, -120], [0, 75], [0, -120]], thread: "M4")
-  // A chip sorter's frame can bolt on here, behind the bay.
-  dock_holes = hole(plate.top, at: [[28 - half, 157], [-84, 157], [84, 157], [half - 28, 157]], thread: "M5")
+  foot_marks = hole(plate.bottom, at: [[28 - half, 75], [half - 28, 75], [28 - half, -120], [half - 28, -120], [0, 75], [0, -120]], d: 1.6, depth: 1)
+  // Four wood screws hold the deck to the cabinet floor.
+  dock_holes = hole(plate.top, at: [[28 - half, 157], [-84, 157], [84, 157], [half - 28, 157]], d: 4.5)
   // Spare for now: the back of the center collector's cup.
-  cup_holes = hole(plate.top, at: [[-72, -96], [72, -96]], thread: "M3")
+  cup_holes = hole(plate.top, at: [[-72, -96], [72, -96]], d: 4)
   frame a = axis(riser_holes, at: plate.bottom)
   frame c = axis(tray_back, at: plate.bottom)
   frame d = axis(tray_front, at: plate.bottom)
@@ -34,6 +35,6 @@ part "Base plate" {
   frame f = axis(board_holes, at: plate.bottom)
   frame g = axis(housing_holes, at: plate.bottom)
   frame m = axis(tray_middle, at: plate.bottom)
-  frame feet = axis(foot_holes, at: plate.bottom)
+  frame feet = axis(foot_marks, at: plate.bottom)
   frame dock = axis(dock_holes, at: plate.top)
 }

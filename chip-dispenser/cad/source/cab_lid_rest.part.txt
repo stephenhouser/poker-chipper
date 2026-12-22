@@ -1,0 +1,10 @@
+partdown 2
+part "Lid rest" {
+  material "Poplar" (density: 0.00046 g/mm3)
+  color "#cdb98c"
+  made by saw
+  // why: only 3/8 in thick, so the end tubes clear it when the machine slides in or out.
+  sketch plan on xy(340.95) { outline = rect(9.525, 65, center: [0, 72]) }
+  stick = extrude(plan, 19.05)
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

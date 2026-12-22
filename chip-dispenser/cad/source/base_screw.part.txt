@@ -4,7 +4,7 @@ part "Base screw" {
   color "#c9ccd0"
   bought
   designation "ISO 10642 M3 x {length} countersunk screw"
-  param length: length = 12 in 6..20 "Length"
+  param length: length = 12 in 6..25 "Length"
   // Drawn head up; it goes in from under the plate.
   sketch half_section on xz { half = polygon([[0, 0], [3, 0], [3, -0.3], [1.5, -1.8], [1.27, -1.9], [1.27, -length], [0, -length]]) }
   body = revolve(half_section, axis: y)

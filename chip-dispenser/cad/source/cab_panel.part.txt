@@ -1,0 +1,15 @@
+partdown 2
+part "Control panel blank" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  color "#ece4d2"
+  made by saw then drill then coat
+  or made by cnc_router
+  param thick: length = 6 in 3..6 "Thickness"
+  frame face_at = place(origin: [0, -60.4206, -6.0000], z: [0, -0.984808, 0.173648], x: [1, 0, 0])
+  // Blank for now. Cut a new one for buttons and a screen.
+  sketch face_plan on face_at { outline = rect(114.3, 363.7, center: [307.578, 189.35], corner: 2) }
+  blank = extrude(face_plan, thick, down: true)
+  screw_holes = hole(face_at, at: [[256.4, 28], [358.756, 28], [256.4, 352], [358.756, 352]], d: 4)
+  frame heads = axis(screw_holes, at: blank.start)
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

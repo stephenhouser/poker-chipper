@@ -1,0 +1,18 @@
+partdown 2
+part "Side pane" {
+  material "Acrylic" (density: 0.00119 g/mm3)
+  color "#cfe6ee"
+  made by cnc_router then "polish"
+  or made by saw then drill then "polish"
+  param thick: length = 5.9 in 3..6.2 "Thickness, 1/4 in cast acrylic"
+  // Both sides take the same pane. Turned over, it fits the other side.
+  sketch face_plan on yz(0) { outline = polygon([[-37.373, 17.600], [90.400, 17.600], [90.400, 350.400], [21.309, 350.400]], corner: 4.5) }
+  sheet = extrude(face_plan, thick)
+  // why: wider than the screws, so the acrylic can grow and shrink without cracking.
+  frame face_right = place(origin: [thick, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  screw_holes = hole(face_right, at: [[-29.746, 24.000], [84.000, 24.000], [84.000, 344.000], [26.679, 344.000], [-1.533, 184.000], [84.000, 184.000]], d: 4.4)
+  frame heads_right = axis(screw_holes, at: sheet.end)
+  frame heads_left = axis(screw_holes, at: sheet.start)
+  frame inner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame outer = place(origin: [thick, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

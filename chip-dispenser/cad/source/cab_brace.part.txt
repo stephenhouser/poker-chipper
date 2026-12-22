@@ -1,0 +1,17 @@
+partdown 2
+part "Tube brace" {
+  material "Poplar" (density: 0.00046 g/mm3)
+  color "#cdb98c"
+  made by saw then drill
+  // A 1x3 across the cabinet. All eight tube clips screw to its front face, so it leans with the tubes.
+  sketch face_plan on xy { outline = rect(461.96, 63.5) }
+  board = extrude(face_plan, 19.05, down: true)
+  clip_holes = hole(board.end, at: plot(t, from: 0, to: 7, count: 8, at: [56 * t - 196, 0]), d: 3.4)
+  end_holes = hole(board.end, at: [[-225.775, 25], [-225.775, -25], [225.775, 25], [225.775, -25]], d: 4.5)
+  frame pad = place(origin: [-196, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame clip_heads = axis(clip_holes, at: board.end)
+  frame end_heads = axis(end_holes, at: board.end)
+  frame block_left = place(origin: [-225.775, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame block_right = place(origin: [225.775, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

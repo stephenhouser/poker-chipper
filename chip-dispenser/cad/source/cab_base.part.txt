@@ -1,0 +1,33 @@
+partdown 2
+part "Cabinet base" {
+  material "Walnut plywood" (density: 0.00062 g/mm3)
+  color "#8f5f3e"
+  made by saw then drill then coat
+  or made by cnc_router then coat
+  param ply: length = 18.256 in 17.9..19.2 "Plywood thickness, 23/32 in"
+  // Everything screws straight to this board: the housings, the tray, the electronics and the cabinet.
+  // why: keep it within these thicknesses. The M3 x 25 screws from below are made for them.
+  sketch plan on xy { outline = rect(633.412, 240.5, center: [66.675, -0.35], corner: [14, 14, 2, 2]) }
+  board = extrude(plan, ply, down: true)
+  let col = formula(t, is: 56 * t - 196)
+  // Each housing is held by four screws from below.
+  housing_holes = hole(board.end, at: plot(t, from: 0, to: 31, count: 32, at: [col(floor(t / 4)) - 20.6 + 41.2 * (t - 2 * floor(t / 2)), 18.5 - 102.5 * (floor(t / 2) - 2 * floor(t / 4))]), d: 3.6, countersink_d: 6.8)
+  // The tray's twelve screws.
+  tray_holes = hole(board.end, at: mirrored([[28, 36], [112, 36], [168, 36], [28, 97], [112, 97], [168, 97]], across: y), d: 3.6, countersink_d: 6.8)
+  // The controller's cradle and the power tray stand behind the control panel.
+  board_holes = hole(board.end, at: [[292, -19], [348, -19], [292, -41], [348, -41], [268, -67], [348, -67], [268, -93], [348, -93]], d: 3.6, countersink_d: 6.8)
+  // Three wood screws go up into each upright. They come out again for repairs, so no glue here.
+  upright_holes = hole(board.end, at: [[-240.9, 40], [-240.9, -25], [-240.9, -75], [240.9, 40], [240.9, -10], [240.9, -60], [374.25, 40], [374.25, -25], [374.25, -75]], d: 4.5, countersink_d: 8.5)
+  // Two 4 mm dowels stand in these to line up the drilling template. The machine hides them later.
+  sketch pin_plan on xy { pins = repeat(circle(d: 4), at: [[0, -60], [0, 40]]) }
+  template_pins = cut(pin_plan, depth: 5)
+  // Small marks underneath show where the feet go.
+  // why: the back three sit right at the edge, so the thin cabinet is harder to tip backward.
+  foot_marks = hole(board.end, at: [[-235, 105], [56, 105], [368, 105], [-235, -110], [56, -110], [368, -110]], d: 1.6, depth: 1)
+  frame g = axis(housing_holes, at: board.end)
+  frame tray = axis(tray_holes, at: board.end)
+  frame boards = axis(board_holes, at: board.end)
+  frame uprights = axis(upright_holes, at: board.end)
+  frame feet = axis(foot_marks, at: board.end)
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

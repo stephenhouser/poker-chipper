@@ -10,7 +10,6 @@ part "Cup plate" {
   sketch plan on xy { tongue = rect(176, 74.6, center: [0, -152.7], corner: [14, 14, 2, 2]) }
   plate = extrude(plan, thick, down: true)
   cup_holes = hole(plate.top, at: [[-72, -167], [72, -167]], thread: "M3")
-  foot_hole = hole(plate.bottom, at: [[0, 165]], thread: "M4")
-  frame feet = axis(foot_hole, at: plate.bottom)
+  frame feet = place(origin: [0, -165, -thick], z: [0, 0, -1])
   frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

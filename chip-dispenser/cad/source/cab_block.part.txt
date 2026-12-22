@@ -1,0 +1,13 @@
+partdown 2
+part "Brace block" {
+  material "Poplar" (density: 0.00046 g/mm3)
+  color "#cdb98c"
+  made by saw then drill
+  // Glued to the side at the tubes' lean. The brace screws to its back.
+  // why: no wider than this, and thin in the middle, so the end tubes and clips clear it when the machine slides out.
+  param inner: count = 1 in -1..1 "Side of the notch, 1 or -1"
+  sketch face_plan on xy { outline = rect(12, 63.5) - rect(6, 36, center: [inner * 3.5, 0]) }
+  block = extrude(face_plan, 12.7)
+  pilots = hole(block.start, at: [[0, 25], [0, -25]], d: 2.5, depth: 11)
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
