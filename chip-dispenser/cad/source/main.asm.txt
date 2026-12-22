@@ -1,0 +1,166 @@
+partdown 2
+assembly "Poker chip dispenser" {
+  param chips: count = 85 in 45..120 "Chips per tube"
+  param test_column: count = 8 in 0..8 "Column that has the small test servo, 0 for none"
+  param test_chips: count = 40 in 21..60 "Chips loaded over the small test servo"
+  let columns = 8
+  param center_collector: count = 0 in 0..1 "0 is the short version, 1 adds the tall base and center collector"
+  param slope: angle = 25 in 15..40 "Slope of the funnel tray"
+  param foot_level: length = 62 in 12..90 "Height where the slopes meet the cup"
+  // why: the farthest chips need this height to slide all the way to the cup. It follows the slope and the number of columns.
+  let chip_level = ceil(foot_level + (columns * 28 - 8 - 84) * tan(slope) + 12)
+  // The base is two parts high: the housings hold the servos, and the large base below them takes up the rest.
+  let housing = 66
+  let riser_height = chip_level - housing
+  // The short version stands its housings right on the plate, with the shallow tray in front.
+  let lift = center_collector * riser_height
+  use base = part("base.part", columns: columns)
+  use shallow_right = part("shallow_tray.part", copies: 1 - center_collector)
+  use shallow_left = part("shallow_tray.part", copies: 1 - center_collector, mirror: yz)
+  use screws_g = part("base_screw.part", copies: 32 * (1 - center_collector))
+  use screws_m = part("base_screw.part", copies: 4 * (1 - center_collector))
+  use cup_plate = part("cup_plate.part", copies: center_collector)
+  use riser_right = part("riser.part", height: riser_height, copies: center_collector)
+  use riser_left = part("riser.part", height: riser_height, copies: center_collector, mirror: yz)
+  use housing_screws_a = part("screw_m3.part", copies: 8 * center_collector)
+  use housing_screws_b = part("screw_m3.part", copies: 8 * center_collector)
+  use housing_screws_c = part("screw_m3.part", copies: 8 * center_collector)
+  use housing_screws_d = part("screw_m3.part", copies: 8 * center_collector)
+  use cup = part("cup.part", foot_level: foot_level, copies: center_collector)
+  use cup_screws = part("base_screw.part", length: 10, copies: 4 * center_collector)
+  use tray_right = part("tray.part", slope: slope, foot_level: foot_level, copies: center_collector)
+  use tray_left = part("tray.part", slope: slope, foot_level: foot_level, copies: center_collector, mirror: yz)
+  use bay_right = part("bay_right.part")
+  use bay_left = part("bay_left.part", mirror: yz)
+  use cradle = part("cradle.part")
+  use controller = part("controller.part")
+  use power_tray = part("power_tray.part")
+  use bus_adapter = part("bus_adapter.part")
+  use converter = part("buck.part")
+  use jack = part("jack.part")
+  use screws_a = part("base_screw.part", copies: 12 * center_collector)
+  use screws_c = part("base_screw.part", copies: 4)
+  use screws_d = part("base_screw.part", copies: 4)
+  use screws_e = part("base_screw.part", copies: 8)
+  use screws_f = part("base_screw.part", copies: 8)
+  use rubber_feet = part("foot.part", copies: 6)
+  use cup_foot = part("foot.part", copies: center_collector)
+  frame origin_top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_left = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame cradle_at = place(origin: [84, 120, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame power_at = place(origin: [-112, 120, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint shallow_r = fixed(origin_top, shallow_right.foot, same_way: true)
+  joint shallow_l = fixed(origin_left, shallow_left.foot, same_way: true)
+  joint cup_plate_j = fixed(origin_top, cup_plate.top, same_way: true)
+  joint cup_foot_j = fixed(cup_plate.feet, cup_foot.top_face)
+  joint riser_r = fixed(origin_top, riser_right.foot, same_way: true)
+  joint riser_l = fixed(origin_left, riser_left.foot, same_way: true)
+  joint housing_a = fixed(riser_right.front_heads, housing_screws_a.under_head, same_way: true)
+  joint housing_b = fixed(riser_right.back_heads, housing_screws_b.under_head, same_way: true)
+  joint housing_c = fixed(riser_left.front_heads, housing_screws_c.under_head, same_way: true)
+  joint housing_d = fixed(riser_left.back_heads, housing_screws_d.under_head, same_way: true)
+  joint cup_j = fixed(origin_top, cup.foot, same_way: true)
+  joint cup_screw_j = fixed(cup.heads, cup_screws.head)
+  joint tray_r = fixed(origin_top, tray_right.foot, same_way: true)
+  joint tray_l = fixed(origin_left, tray_left.foot, same_way: true)
+  joint bay_r = fixed(origin_top, bay_right.foot, same_way: true)
+  joint bay_l = fixed(origin_left, bay_left.foot, same_way: true)
+  joint cradle_j = fixed(cradle_at, cradle.foot, same_way: true)
+  joint board_j = fixed(cradle.board, controller.seat, same_way: true)
+  joint power_j = fixed(power_at, power_tray.foot, same_way: true)
+  joint bus_j = fixed(power_tray.bus_at, bus_adapter.seat, same_way: true)
+  joint buck_j = fixed(power_tray.buck_at, converter.seat, same_way: true)
+  joint jack_j = fixed(bay_right.jack, jack.seat, same_way: true)
+  joint feet_j = fixed(base.feet, rubber_feet.top_face)
+  joint screws_a_j = fixed(base.a, screws_a.head)
+  joint screws_c_j = fixed(base.c, screws_c.head)
+  joint screws_d_j = fixed(base.d, screws_d.head)
+  joint screws_g_j = fixed(base.g, screws_g.head)
+  joint screws_m_j = fixed(base.m, screws_m.head)
+  joint screws_e_j = fixed(base.e, screws_e.head)
+  joint screws_f_j = fixed(base.f, screws_f.head)
+  fit cup_threads = threaded(cup_screws, base)
+  fit cup_threads_front = threaded(cup_screws, cup_plate)
+  fit cup_foot_stud = threaded(cup_foot, cup_plate)
+  fit foot_studs = threaded(rubber_feet, base)
+
+  // Column 1 holds 25¢ chips. To change it, swap its two files.
+  let small_1 = 1 - min(1, abs(1 - test_column))
+  use col_1 = assembly("column.asm", chips: chips, chip_level: housing, small: small_1)
+  use chip_1 = part("chip_25.part")
+  use stack_1 = part("stack_25.part", chips: chips - small_1 * max(0, chips - test_chips) - 1)
+  frame spot_1 = place(origin: [(1 - (columns + 1) / 2) * 56, 0, lift], z: [0, 0, 1], x: [1, 0, 0])
+  joint col_1_j = fixed(spot_1, col_1.module.foot, same_way: true)
+  joint chip_1_j = fixed(col_1.module.deck, chip_1.foot, same_way: true)
+  joint stack_1_j = fixed(chip_1.top_face, stack_1.foot, same_way: true)
+
+  // Column 2 holds $1 chips. To change it, swap its two files.
+  let small_2 = 1 - min(1, abs(2 - test_column))
+  use col_2 = assembly("column.asm", chips: chips, chip_level: housing, small: small_2)
+  use chip_2 = part("chip_1.part")
+  use stack_2 = part("stack_1.part", chips: chips - small_2 * max(0, chips - test_chips) - 1)
+  frame spot_2 = place(origin: [(2 - (columns + 1) / 2) * 56, 0, lift], z: [0, 0, 1], x: [1, 0, 0])
+  joint col_2_j = fixed(spot_2, col_2.module.foot, same_way: true)
+  joint chip_2_j = fixed(col_2.module.deck, chip_2.foot, same_way: true)
+  joint stack_2_j = fixed(chip_2.top_face, stack_2.foot, same_way: true)
+
+  // Column 3 holds $1 chips. To change it, swap its two files.
+  let small_3 = 1 - min(1, abs(3 - test_column))
+  use col_3 = assembly("column.asm", chips: chips, chip_level: housing, small: small_3)
+  use chip_3 = part("chip_1.part")
+  use stack_3 = part("stack_1.part", chips: chips - small_3 * max(0, chips - test_chips) - 1)
+  frame spot_3 = place(origin: [(3 - (columns + 1) / 2) * 56, 0, lift], z: [0, 0, 1], x: [1, 0, 0])
+  joint col_3_j = fixed(spot_3, col_3.module.foot, same_way: true)
+  joint chip_3_j = fixed(col_3.module.deck, chip_3.foot, same_way: true)
+  joint stack_3_j = fixed(chip_3.top_face, stack_3.foot, same_way: true)
+
+  // Column 4 holds $1 chips. To change it, swap its two files.
+  let small_4 = 1 - min(1, abs(4 - test_column))
+  use col_4 = assembly("column.asm", chips: chips, chip_level: housing, small: small_4)
+  use chip_4 = part("chip_1.part")
+  use stack_4 = part("stack_1.part", chips: chips - small_4 * max(0, chips - test_chips) - 1)
+  frame spot_4 = place(origin: [(4 - (columns + 1) / 2) * 56, 0, lift], z: [0, 0, 1], x: [1, 0, 0])
+  joint col_4_j = fixed(spot_4, col_4.module.foot, same_way: true)
+  joint chip_4_j = fixed(col_4.module.deck, chip_4.foot, same_way: true)
+  joint stack_4_j = fixed(chip_4.top_face, stack_4.foot, same_way: true)
+
+  // Column 5 holds $1 chips. To change it, swap its two files.
+  let small_5 = 1 - min(1, abs(5 - test_column))
+  use col_5 = assembly("column.asm", chips: chips, chip_level: housing, small: small_5)
+  use chip_5 = part("chip_1.part")
+  use stack_5 = part("stack_1.part", chips: chips - small_5 * max(0, chips - test_chips) - 1)
+  frame spot_5 = place(origin: [(5 - (columns + 1) / 2) * 56, 0, lift], z: [0, 0, 1], x: [1, 0, 0])
+  joint col_5_j = fixed(spot_5, col_5.module.foot, same_way: true)
+  joint chip_5_j = fixed(col_5.module.deck, chip_5.foot, same_way: true)
+  joint stack_5_j = fixed(chip_5.top_face, stack_5.foot, same_way: true)
+
+  // Column 6 holds $5 chips. To change it, swap its two files.
+  let small_6 = 1 - min(1, abs(6 - test_column))
+  use col_6 = assembly("column.asm", chips: chips, chip_level: housing, small: small_6)
+  use chip_6 = part("chip_5.part")
+  use stack_6 = part("stack_5.part", chips: chips - small_6 * max(0, chips - test_chips) - 1)
+  frame spot_6 = place(origin: [(6 - (columns + 1) / 2) * 56, 0, lift], z: [0, 0, 1], x: [1, 0, 0])
+  joint col_6_j = fixed(spot_6, col_6.module.foot, same_way: true)
+  joint chip_6_j = fixed(col_6.module.deck, chip_6.foot, same_way: true)
+  joint stack_6_j = fixed(chip_6.top_face, stack_6.foot, same_way: true)
+
+  // Column 7 holds $5 chips. To change it, swap its two files.
+  let small_7 = 1 - min(1, abs(7 - test_column))
+  use col_7 = assembly("column.asm", chips: chips, chip_level: housing, small: small_7)
+  use chip_7 = part("chip_5.part")
+  use stack_7 = part("stack_5.part", chips: chips - small_7 * max(0, chips - test_chips) - 1)
+  frame spot_7 = place(origin: [(7 - (columns + 1) / 2) * 56, 0, lift], z: [0, 0, 1], x: [1, 0, 0])
+  joint col_7_j = fixed(spot_7, col_7.module.foot, same_way: true)
+  joint chip_7_j = fixed(col_7.module.deck, chip_7.foot, same_way: true)
+  joint stack_7_j = fixed(chip_7.top_face, stack_7.foot, same_way: true)
+
+  // Column 8 holds $20 chips. To change it, swap its two files.
+  let small_8 = 1 - min(1, abs(8 - test_column))
+  use col_8 = assembly("column.asm", chips: chips, chip_level: housing, small: small_8)
+  use chip_8 = part("chip_20.part")
+  use stack_8 = part("stack_20.part", chips: chips - small_8 * max(0, chips - test_chips) - 1)
+  frame spot_8 = place(origin: [(8 - (columns + 1) / 2) * 56, 0, lift], z: [0, 0, 1], x: [1, 0, 0])
+  joint col_8_j = fixed(spot_8, col_8.module.foot, same_way: true)
+  joint chip_8_j = fixed(col_8.module.deck, chip_8.foot, same_way: true)
+  joint stack_8_j = fixed(chip_8.top_face, stack_8.foot, same_way: true)
+}

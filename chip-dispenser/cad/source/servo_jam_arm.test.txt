@@ -1,0 +1,52 @@
+{
+ "title": "Servo jam: arm",
+ "format": "2.118",
+ "target": 2,
+ "body": "main.asm#col_1.arm",
+ "dependsOn": [
+  "main.asm#col_1.servo",
+  "main.asm#col_1.pusher",
+  "main.asm#col_1.crank_pin"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "d1wvu58r2166136261:0e734,1kgny,33ng9,4f5dd,4h9r5 q4vnf ybxt1 0.476 303000 96 168 -12.5 -17.9,57yau,5gjkq,67y1y,7si39,8zznx,c7hil,cie9w,crd24,d1avi,d2b8b b1w94 2h313 0.00789 1280 112 196 23 7.1,f2jjq,ftixl,g68r9 siigs qn0q8 0.0594 49200 112 203.7 0.2 7.8,gclia,hpl4a,i9bri,iotmi,jtn4s,jui1l,kz0j2,mzuct,ny4rz,ojxsz,qls5a,r17t0,rbdwh,rj7m9,tpyow,v0653,v12dt,v46oo,w3ryk,w4pgs,xh8nq,y6p3d,yusb8,z1n65",
+  "touchedWhenRun": [0.54,1,1]
+ },
+ "partBox": [
+  [-10.59,-10.6,0],
+  [10.59,26.7,6]
+ ],
+ "partUp": [0,-0.174,0.985],
+ "down": [0,0.174,-0.985],
+ "seconds": 5,
+ "clamps": [
+  {
+   "name": "Horn screws",
+   "faces": [
+    "horn_holes hole [0,0,1] from [5.4,-1.6,0] to [8.6,1.6,4.6] 0t7z-b7ig-314-erhp-88m0-@6cd4",
+    "horn_holes hole [0,0,1] from [-8.6,-1.6,0] to [-5.4,1.6,4.6] 0t7z-nbtd-314-88m0-erhp-@mh2u",
+    "horn_holes hole [0,0,1] from [-1.6,5.4,0] to [1.6,8.6,4.6] 0t7z-ja68-314-cwbx-m08o-@mv67",
+    "horn_holes hole [0,0,1] from [-1.6,-8.6,0] to [1.6,-5.4,4.6] 0t7z-r8c9-314-m08o-cwbx-@q2y5"
+   ]
+  },
+  {
+   "name": "Horn face",
+   "faces": [
+    "hub flat [0,0,-1] from [-9.6,-9.6,0] to [9.6,9.6,0] 0t7z-lpm3-61-@dkdi"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pin",
+   "faces": [
+    "pin_hole_cut hole [0,0,-1] from [-2,21,2.1] to [2,25,6] 0t7z-lpm3-306-@5gl6"
+   ],
+   "through": [0,23,7.8],
+   "newtons": [22,0,0]
+  }
+ ]
+}

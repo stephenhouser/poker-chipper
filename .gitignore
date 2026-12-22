@@ -1,0 +1,14 @@
+# PlatformIO
+.pio/
+
+# KiCad
+*-backups/
+*.kicad_prl
+fp-info-cache
+
+# FreeCAD
+*.FCBak
+*.FCStd1
+
+# Files set aside to delete
+_to_delete/

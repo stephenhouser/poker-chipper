@@ -1,0 +1,29 @@
+partdown 2
+part "Pick-up cup" {
+  material "PETG"
+  color "#2f7a5a"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  param foot_level: length = 62 in 12..90 "Height where the slopes meet the cup"
+  param front: length = 185 in 125..200 "How far forward the cup reaches"
+  param lip: length = 26 in 12..40 "Height of the front lip"
+  param ramp_foot: length = 84 in 70..110 "Where the ramp ends"
+  param ramp_slope: angle = 38 in 20..45 "Slope of the ramp"
+  let ramp_top = 4 + (ramp_foot - 26) * tan(ramp_slope)
+  let half = 84
+  // why: the slopes end above this floor, so chips drop in and pile up. When the floor was level with the slopes, they queued back up the slope.
+  sketch plan on xy { outline = rect(2 * half, front - 26, center: [0, -(front + 26) / 2], corner: [14, 14, 0, 0]) }
+  block = extrude(plan, foot_level + 28)
+  sketch inside_plan on xy(foot_level + 32) { inside_outline = rect(2 * half - 6, front - 26 - 3 + 20, center: [0, -(front - 3 + 6) / 2], corner: [11, 11, 0, 0]) }
+  inside = cut(inside_plan, depth: foot_level + 28)
+  // The sides are low where the slopes come in, and sweep down to the front lip.
+  sketch side_view on yz { away = path([-20, foot_level - 4.2], line([-107.6, foot_level - 4.2]), line([-107.6, foot_level + 26]), spline([[-130, foot_level + 21], [-front + 14, lip + 12], [-front - 5, lip]]), line([-front - 5, 200]), line([-20, 200])) }
+  low_sides = cut(side_view, depth: 400, both: true)
+  // The ramp carries chips forward to where a hand scoops them, so the slopes behind stay clear.
+  sketch ramp_side on yz { ramp_line = polygon([[-26, 0], [-26, ramp_top], [-ramp_foot, 4], [-ramp_foot, 0]]) }
+  ramp = extrude(ramp_side, 2 * half - 2, both: true)
+  // Screws go in from above, sunk below the floor.
+  screws = hole(inside.floor, at: [[-72, -96], [72, -96], [-72, -(front - 18)], [72, -(front - 18)]], d: 3.4, countersink_d: 6.6)
+  frame heads = axis(screws, at: inside.floor)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

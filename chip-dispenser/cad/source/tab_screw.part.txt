@@ -1,0 +1,12 @@
+partdown 2
+part "Small servo screw" {
+  material "304 stainless"
+  color "#c9ccd0"
+  bought
+  designation ""
+  sketch head_plan on xy { head_disc = circle(d: 3.8) }
+  head = extrude(head_plan, 1.4)
+  sketch shank_plan on xy { shank_disc = circle(d: 1.55) }
+  shank = extrude(shank_plan, 8, down: true)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,42 @@
+partdown 2
+part "ST3215-HS bus servo" {
+  color "#5f6266"
+  mass 68 g
+  bought
+  designation "Waveshare ST3215-HS serial bus servo with its round 19.2 mm horn"
+  let torque_limit = 590 Nmm
+  let speed_limit = 638 deg/s
+  // Sizes are from Waveshare's outline drawing. The shaft axis is at the origin and the horn's face at z = 0.
+  sketch case_plan on xy(-2.6) { case_outline = rect(24.72, 45.22, center: [0, -12.5], corner: 2) }
+  case = extrude(case_plan, 32, down: true)
+  // rough: the lower step around the shaft is scaled from the drawing's picture.
+  sketch step_top on xy(-2.6) { step_a = rect(30, 20, center: [0, 4.4]) }
+  top_step = cut(step_top, depth: 1.5)
+  sketch step_low on xy(-33.1) { step_b = rect(30, 20, center: [0, 4.4]) }
+  low_step = cut(step_low, depth: 5)
+  sketch label_plan on xy(-2.6) { label_area = rect(14, 20, center: [0, -23.5], corner: 1) }
+  label = extrude(label_plan, 0.9)
+  color label.top "#3a3d40"
+  sketch cover_plan on xy(-34.6) { cover_area = rect(14, 14, center: [0, -24], corner: 1) }
+  cover = extrude(cover_plan, 2.1, down: true)
+  sketch plugs_plan on xy(-34.6) { plugs_area = repeat(rect(9.6, 4.6), at: [[-5.2, -14], [5.2, -14]]) }
+  plugs = extrude(plugs_plan, 1.2, down: true)
+  color plugs "#efe6cf"
+  sketch neck_plan on xy(-1) { neck_disc = circle(d: 10) }
+  neck = extrude(neck_plan, 35.5, down: true)
+  sketch horn_plan on xy { horn_disc = circle(d: 19.2) }
+  horn = extrude(horn_plan, 1.8, down: true)
+  color horn "#d8dadc"
+  sketch idler_plan on xy(-35.45) { idler_disc = circle(d: 19.2) }
+  idler = extrude(idler_plan, 1.8, down: true)
+  color idler "#d8dadc"
+  sketch cap_plan on xy { cap_disc = circle(d: 5.6) }
+  cap = extrude(cap_plan, 1.5)
+  // rough: horn holes drawn for M3; the drawing gives their 14 mm circle but not the thread.
+  sketch horn_hole_plan on xy { horn_holes = repeat(circle(d: 2.5), at: ring(center: [0, 0], d: 14, count: 4)) }
+  horn_hole = cut(horn_hole_plan, depth: 1.8)
+  // rough: case holes drawn for M2 screws.
+  sketch case_hole_plan on xy(-2.6) { case_holes = repeat(circle(d: 1.7), at: [[-10.25, -8.3], [10.25, -8.3], [-10.25, -29], [10.25, -29]]) }
+  case_hole = cut(case_hole_plan, depth: 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

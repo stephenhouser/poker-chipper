@@ -1,0 +1,22 @@
+partdown 2
+part "Board cradle" {
+  material "PETG"
+  color "#6a625c"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Holds the controller up to the window.
+  sketch ring_plan on xy(37) { outline = rect(68, 34, corner: 4) - rect(44, 19, corner: 2) }
+  ring_body = extrude(ring_plan, 8)
+  sketch leg_plan on xy { leg_discs = repeat(circle(d: 9), at: grid(center: [0, 0], count: [2, 2], step: [56, 22])) }
+  legs = extrude(leg_plan, 38)
+  sketch seat_plan on xy(45) { seat = rect(51, 26.2) }
+  board_seat = cut(seat_plan, depth: 1.7)
+  // Room for the USB plug.
+  sketch usb_plan on xy(45) { usb = rect(20, 13, center: [-30, 0]) }
+  usb_way = cut(usb_plan, depth: 6)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  inserts = hole(under, at: grid(center: [0, 0], count: [2, 2], step: [56, 22]), d: 4, depth: 8)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [0, 0, 43.3], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring_body.top, at: [0, 15])
+}

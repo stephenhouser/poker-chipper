@@ -1,0 +1,1537 @@
+{
+ "title": "Build it",
+ "about": "Print, cut, wire and assemble the dispenser",
+ "show": "build",
+ "format": "2.118",
+ "buy": [
+  {
+   "name": "6 mm aluminium plate",
+   "note": "6061, at least 460 × 285 mm and {base.thick as length} thick",
+   "count": 1
+  },
+  {
+   "name": "PETG filament",
+   "note": "About {(col_1.module.grams + col_1.hood.grams + col_1.band.grams + col_1.pusher.grams) * 8 + (col_1.mount.grams + col_1.arm.grams) * 7 + col_8.mount_9g.grams + col_8.arm_9g.grams + col_1.clip.grams * 8 + shallow_left.grams + shallow_right.grams + bay_left.grams + bay_right.grams + cradle.grams + power_tray.grams as mass}, plus some spare"
+  },
+  {
+   "name": "M3 heat-set inserts",
+   "note": "For 68 holes of 4 mm, up to 7 mm long. Buy a few spare."
+  },
+  {
+   "name": "M3 screws for the case's brace",
+   "note": "6 mm longer than your brace is thick",
+   "count": 8
+  },
+  {
+   "name": "12 V power supply",
+   "note": "5 A or more, with a 5.5 × 2.1 mm plug"
+  },
+  {
+   "name": "5 A fuse and holder",
+   "note": "In the 12 V lead, right after the jack"
+  },
+  {
+   "name": "3-pin servo bus cables",
+   "note": "One at least 350 mm long for the first servo. The other servos chain with the cables that they come with.",
+   "count": 1
+  },
+  {
+   "name": "Servo extension lead",
+   "note": "300 mm, 3 wires, for the small servo in the $20 column",
+   "count": 1
+  },
+  {
+   "name": "Hookup wire",
+   "note": "0.75 mm² for the 12 V lead, thinner for the 5 V and signal wires"
+  },
+  {
+   "name": "Cable ties"
+  },
+  {
+   "name": "Masking tape"
+  },
+  {
+   "name": "600 and 1500 grit wet-and-dry paper"
+  },
+  {
+   "name": "8-channel analog multiplexer board",
+   "note": "74HC4051 or 74HC4067 type, 3.3 V. It reads all eight chip sensors on one analog pin.",
+   "count": 1
+  },
+  {
+   "name": "Resistors",
+   "note": "Eight of 220 Ω for the emitters. For the receivers, eight of 10 kΩ for phototransistors, or 100 kΩ for photodiodes."
+  },
+  {
+   "name": "Thin 2-core wire",
+   "note": "About 28 AWG, 16 lengths of 600 mm, for the chip sensors"
+  },
+  {
+   "name": "Heat-shrink sleeve",
+   "note": "1.5 mm"
+  },
+  {
+   "name": "Hot glue"
+  }
+ ],
+ "tools": [
+  "3D printer",
+  "Fine-tooth band saw",
+  "Drill press",
+  "2.5, 3.3, 3.4 and 4.2 mm drill bits",
+  "90° countersink",
+  "M3, M4 and M5 taps",
+  "Soldering iron with an insert tip",
+  "2 mm hex key",
+  "Small screwdriver",
+  "Multimeter",
+  "Files",
+  "Safety glasses",
+  "Hot glue gun"
+ ],
+ "before": [
+  {
+   "title": "Measure a servo and a chip",
+   "note": "Check the ST3215-HS against the mount plate: the four case holes, and the thread in its round horn. These parts assume M2 case screws and M3 horn screws. Then check that ten chips stack to about 32.5 mm."
+  },
+  {
+   "title": "Print and try the $20 column first",
+   "note": "It uses the small 9 g servo. Print one housing, hood, band, pusher, and the small servo's plate and arm. Load 10 chips, then up to {main.test_chips}, and no more."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "base.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut the plate to size",
+     "note": "Leave the film on. Cut the rectangle and round the corners with a file.",
+     "by": "saw",
+     "with": "band",
+     "from": "x"
+    },
+    {
+     "title": "Drill and countersink from below",
+     "note": "Clamp the plate and wear glasses. Drill the six foot holes 3.3 mm, the four along the back edge 4.2 mm, the two inside the front corners of the middle 2.5 mm, and the rest 3.4 mm. Countersink only the 3.4 mm ones, until a screw head sits flush. Twelve of those stay empty: they are for the tall base, if you add it later.",
+     "by": "drill",
+     "with": "machine",
+     "from": "-z"
+    },
+    {
+     "title": "Tap the plain holes",
+     "by": "thread",
+     "note": "M4 for the six feet, M3 for the two 2.5 mm holes, and M5 along the back edge, for a chip sorter later. Deburr every hole on both sides."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "tube.part",
+    "guard.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut and split the tubes",
+     "note": "Cut four lengths of {col_1.tube.length as length (mm):1} and four of {col_1.guard.length as length (mm):1}. Tape each one, hold it in a V-block, and split it down the middle at a slow feed. Each gives two halves.",
+     "by": "saw",
+     "with": "band"
+    },
+    {
+     "title": "Drill the lock hole",
+     "note": "3.6 mm, in the middle of the back of each long half, 18.4 mm up from the bottom end. Back it with wood and go gently. The short halves have no hole."
+    },
+    {
+     "title": "Smooth every cut edge",
+     "note": "Sand wet with 600 grit, then 1500, until no edge can catch a chip or a finger."
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Melt in the inserts",
+   "note": "Press one into each 4 mm hole under the housings, tray, bay, cradle and board tray, and in the back of each tube clip. Keep them flush with the face. Let them cool.",
+   "show": [
+    "col_1.module",
+    "shallow_left"
+   ]
+  },
+  {
+   "title": "Give each bus servo its own number",
+   "note": "New servos all share one ID. Connect them to the adapter one at a time, set IDs 1 to 7 from the left, and write the number on each. The small servo in column 8 isn't on this bus."
+  },
+  {
+   "title": "Set a low torque limit",
+   "note": "In each bus servo, limit torque to about a quarter. That should still be over twice what a full stack needs, and gentler if something jams."
+  },
+  {
+   "title": "Center each servo",
+   "note": "Send each servo to the back position that your program will use as rest, then unplug it. Don't turn the horn after that. The small servo runs on 5 V only."
+  },
+  {
+   "title": "Screw the seven bus servos on",
+   "note": "The horn goes through the opening, and the case fits against the plate.",
+   "moves": [
+    {
+     "add": "col_1.servo",
+     "on": "col_1.mount",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_1.case_screws",
+     "on": "col_1.mount",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_2.servo",
+     "on": "col_2.mount",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_2.case_screws",
+     "on": "col_2.mount",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_3.servo",
+     "on": "col_3.mount",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_3.case_screws",
+     "on": "col_3.mount",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_4.servo",
+     "on": "col_4.mount",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_4.case_screws",
+     "on": "col_4.mount",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_5.servo",
+     "on": "col_5.mount",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_5.case_screws",
+     "on": "col_5.mount",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_6.servo",
+     "on": "col_6.mount",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_6.case_screws",
+     "on": "col_6.mount",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_7.servo",
+     "on": "col_7.mount",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_7.case_screws",
+     "on": "col_7.mount",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Press a steel pin into each crank arm",
+   "note": "4 x 10 mm dowels, uncut. Press each one down to the floor of its hole in a vise. If it's too tight, open the hole with a 4 mm drill by hand. If it's loose, add a drop of super glue.",
+   "moves": [
+    {
+     "add": "col_1.crank_pin",
+     "on": "col_1.arm",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_2.crank_pin",
+     "on": "col_2.arm",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_3.crank_pin",
+     "on": "col_3.arm",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_4.crank_pin",
+     "on": "col_4.arm",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_5.crank_pin",
+     "on": "col_5.arm",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_6.crank_pin",
+     "on": "col_6.arm",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_7.crank_pin",
+     "on": "col_7.arm",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_8.crank_pin_9g",
+     "on": "col_8.arm_9g",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Screw the arms to the horns",
+   "note": "Pin upward, and pointing to the back, away from the case.",
+   "moves": [
+    {
+     "add": "col_1.arm",
+     "on": "col_1.servo",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_1.horn_screws",
+     "on": "col_1.arm",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_2.arm",
+     "on": "col_2.servo",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_2.horn_screws",
+     "on": "col_2.arm",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_3.arm",
+     "on": "col_3.servo",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_3.horn_screws",
+     "on": "col_3.arm",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_4.arm",
+     "on": "col_4.servo",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_4.horn_screws",
+     "on": "col_4.arm",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_5.arm",
+     "on": "col_5.servo",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_5.horn_screws",
+     "on": "col_5.arm",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_6.arm",
+     "on": "col_6.servo",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_6.horn_screws",
+     "on": "col_6.arm",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_7.arm",
+     "on": "col_7.servo",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_7.horn_screws",
+     "on": "col_7.arm",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the small servo to its plate",
+   "note": "From below, with its shaft toward the back. Screw on its own horn at the rest position, pointing to the front, and drop the arm over it, pin to the back.",
+   "moves": [
+    {
+     "add": "col_8.servo_9g",
+     "on": "col_8.mount_9g",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": [
+      "col_8.tab_screw_a",
+      "col_8.tab_screw_b"
+     ],
+     "on": "col_8.servo_9g",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_8.horn_9g",
+     "on": "col_8.servo_9g",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_8.arm_9g",
+     "on": "col_8.horn_9g",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fit a receiver in each housing",
+   "note": "Pass its wire up from the servo bay to the small pocket by the chip exit. Trim the legs to about 5 mm, solder and sleeve them, and mark the positive one. Pull it down until its rim sits in the pocket, lens up and 1 mm below the floor. Hold it with a dab of hot glue from below, and none on the lens.",
+   "moves": [
+    {
+     "add": "col_1.receiver",
+     "on": "col_1.module",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_2.receiver",
+     "on": "col_2.module",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_3.receiver",
+     "on": "col_3.module",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_4.receiver",
+     "on": "col_4.module",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_5.receiver",
+     "on": "col_5.module",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_6.receiver",
+     "on": "col_6.module",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_7.receiver",
+     "on": "col_7.module",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_8.receiver",
+     "on": "col_8.module",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Slide the pushers in from the front",
+   "note": "With the housings empty and the cross slot to the back. Push each one under the two side rails, right to the back. It has to slide freely. If it's tight, sand its edges a little.",
+   "moves": [
+    {
+     "add": "col_1.pusher",
+     "on": "col_1.module",
+     "from": [
+      0,
+      -0.9848,
+      0.1736
+     ]
+    },
+    {
+     "add": "col_2.pusher",
+     "on": "col_2.module",
+     "from": [
+      0,
+      -0.9848,
+      0.1736
+     ]
+    },
+    {
+     "add": "col_3.pusher",
+     "on": "col_3.module",
+     "from": [
+      0,
+      -0.9848,
+      0.1736
+     ]
+    },
+    {
+     "add": "col_4.pusher",
+     "on": "col_4.module",
+     "from": [
+      0,
+      -0.9848,
+      0.1736
+     ]
+    },
+    {
+     "add": "col_5.pusher",
+     "on": "col_5.module",
+     "from": [
+      0,
+      -0.9848,
+      0.1736
+     ]
+    },
+    {
+     "add": "col_6.pusher",
+     "on": "col_6.module",
+     "from": [
+      0,
+      -0.9848,
+      0.1736
+     ]
+    },
+    {
+     "add": "col_7.pusher",
+     "on": "col_7.module",
+     "from": [
+      0,
+      -0.9848,
+      0.1736
+     ]
+    },
+    {
+     "add": "col_8.pusher",
+     "on": "col_8.module",
+     "from": [
+      0,
+      -0.9848,
+      0.1736
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fit the plates in the housings",
+   "note": "From below, four screws each. Look from above and guide each arm's pin into its pusher's slot as the plate goes up. The servo ends up fully inside its housing.",
+   "moves": [
+    {
+     "add": "col_1.mount",
+     "on": "col_1.module",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_1.plate_screws",
+     "on": "col_1.mount",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_2.mount",
+     "on": "col_2.module",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_2.plate_screws",
+     "on": "col_2.mount",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_3.mount",
+     "on": "col_3.module",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_3.plate_screws",
+     "on": "col_3.mount",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_4.mount",
+     "on": "col_4.module",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_4.plate_screws",
+     "on": "col_4.mount",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_5.mount",
+     "on": "col_5.module",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_5.plate_screws",
+     "on": "col_5.mount",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_6.mount",
+     "on": "col_6.module",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_6.plate_screws",
+     "on": "col_6.mount",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_7.mount",
+     "on": "col_7.module",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_7.plate_screws",
+     "on": "col_7.mount",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "col_8.mount_9g",
+     "on": "col_8.module",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_8.plate_screws",
+     "on": "col_8.mount_9g",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Chain the servo cables",
+   "note": "Work upside down, with the housings side by side. Run each cable through the small windows in the housings to the next servo, 1 to 7. Lead the long cable from servo 1, the small servo's lead with its extension, and every receiver's wire out of the slots at the back, clear of the servo horns. Also run a wire for each emitter: in at the back slot, through the servo bay, and up out of the hole in the side wall's top, with 80 mm to spare.",
+   "show": [
+    "col_1.module",
+    "col_2.module"
+   ]
+  },
+  {
+   "title": "Screw the housings to the plate",
+   "note": "Set the plate on the upturned housings with no cable under an edge, then turn it all over together. Four screws each, from under the plate. Start all of them before you tighten any.",
+   "moves": [
+    {
+     "add": [
+      "col_1.module",
+      "col_2.module",
+      "col_3.module",
+      "col_4.module",
+      "col_5.module",
+      "col_6.module",
+      "col_7.module",
+      "col_8.module"
+     ],
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "screws_g",
+     "on": "base",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Add the shallow tray",
+   "note": "Two halves, ends outward. Wipe the slope clean, since chips have to slide on it.",
+   "moves": [
+    {
+     "add": [
+      "shallow_left",
+      "shallow_right"
+     ],
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "screws_c",
+      "screws_d",
+      "screws_m"
+     ],
+     "on": "base",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Mount the boards",
+   "note": "Load your program on the controller first. Tie the bus adapter and the 5 V converter to their tray.",
+   "moves": [
+    {
+     "add": "cradle",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "controller",
+     "on": "cradle",
+     "from": "+z"
+    },
+    {
+     "add": "power_tray",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "bus_adapter",
+      "converter"
+     ],
+     "on": "power_tray",
+     "from": "+z"
+    },
+    {
+     "add": "screws_f",
+     "on": "base",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Screw in the rubber feet",
+   "note": "No stud may come through the top of the plate.",
+   "moves": [
+    {
+     "add": "rubber_feet",
+     "on": "base",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit an emitter in each hood",
+   "note": "It goes in the small pocket underneath, lens down and 1 mm inside. Trim the legs to about 5 mm, and solder and sleeve them to the wire that comes up from the housing. Mark the positive leg. Lay the wire in the groove, with a dab of hot glue there and none on the lens.",
+   "moves": [
+    {
+     "add": "col_1.emitter",
+     "on": "col_1.hood",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_2.emitter",
+     "on": "col_2.hood",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_3.emitter",
+     "on": "col_3.hood",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_4.emitter",
+     "on": "col_4.hood",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_5.emitter",
+     "on": "col_5.hood",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_6.emitter",
+     "on": "col_6.hood",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_7.emitter",
+     "on": "col_7.hood",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    },
+    {
+     "add": "col_8.emitter",
+     "on": "col_8.hood",
+     "from": [
+      0,
+      -0.1736,
+      -0.9848
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Screw the hoods on",
+   "note": "As each hood goes on, tuck the emitter's spare wire back down its hole, and pinch none of it. Always do this before the servos get power. Stop when the heads touch, since these screws cut their own thread in the plastic.",
+   "moves": [
+    {
+     "add": [
+      "col_1.hood",
+      "col_2.hood",
+      "col_3.hood",
+      "col_4.hood",
+      "col_5.hood",
+      "col_6.hood",
+      "col_7.hood",
+      "col_8.hood"
+     ],
+     "on": "col_1.module",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": [
+      "col_1.hood_screws",
+      "col_2.hood_screws",
+      "col_3.hood_screws",
+      "col_4.hood_screws",
+      "col_5.hood_screws",
+      "col_6.hood_screws",
+      "col_7.hood_screws",
+      "col_8.hood_screws"
+     ],
+     "on": "col_1.hood",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Band each guard to its tube",
+   "note": "On the bench. Hold the short clear half against the front of the long one, bottoms level, slide the band to just below the guard's top, and tighten it until the guard can't move.",
+   "moves": [
+    {
+     "add": "col_1.guard",
+     "on": "col_1.tube",
+     "from": "-y"
+    },
+    {
+     "add": "col_1.band",
+     "on": "col_1.tube",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_1.band_screw",
+     "on": "col_1.band",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "col_2.guard",
+     "on": "col_2.tube",
+     "from": "-y"
+    },
+    {
+     "add": "col_2.band",
+     "on": "col_2.tube",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_2.band_screw",
+     "on": "col_2.band",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "col_3.guard",
+     "on": "col_3.tube",
+     "from": "-y"
+    },
+    {
+     "add": "col_3.band",
+     "on": "col_3.tube",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_3.band_screw",
+     "on": "col_3.band",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "col_4.guard",
+     "on": "col_4.tube",
+     "from": "-y"
+    },
+    {
+     "add": "col_4.band",
+     "on": "col_4.tube",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_4.band_screw",
+     "on": "col_4.band",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "col_5.guard",
+     "on": "col_5.tube",
+     "from": "-y"
+    },
+    {
+     "add": "col_5.band",
+     "on": "col_5.tube",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_5.band_screw",
+     "on": "col_5.band",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "col_6.guard",
+     "on": "col_6.tube",
+     "from": "-y"
+    },
+    {
+     "add": "col_6.band",
+     "on": "col_6.tube",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_6.band_screw",
+     "on": "col_6.band",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "col_7.guard",
+     "on": "col_7.tube",
+     "from": "-y"
+    },
+    {
+     "add": "col_7.band",
+     "on": "col_7.tube",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_7.band_screw",
+     "on": "col_7.band",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "col_8.guard",
+     "on": "col_8.tube",
+     "from": "-y"
+    },
+    {
+     "add": "col_8.band",
+     "on": "col_8.tube",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_8.band_screw",
+     "on": "col_8.band",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Stand the tubes and lock them",
+   "note": "Guard to the front. The short screw at the back of the collar goes into the tube's hole. The guard is meant to keep fingers away from the pusher, so don't run a column without it.",
+   "moves": [
+    {
+     "add": "col_1.tube",
+     "on": "col_1.hood",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_1.lock_screw",
+     "on": "col_1.hood",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "col_2.tube",
+     "on": "col_2.hood",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_2.lock_screw",
+     "on": "col_2.hood",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "col_3.tube",
+     "on": "col_3.hood",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_3.lock_screw",
+     "on": "col_3.hood",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "col_4.tube",
+     "on": "col_4.hood",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_4.lock_screw",
+     "on": "col_4.hood",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "col_5.tube",
+     "on": "col_5.hood",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_5.lock_screw",
+     "on": "col_5.hood",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "col_6.tube",
+     "on": "col_6.hood",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_6.lock_screw",
+     "on": "col_6.hood",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "col_7.tube",
+     "on": "col_7.hood",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_7.lock_screw",
+     "on": "col_7.hood",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "col_8.tube",
+     "on": "col_8.hood",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": "col_8.lock_screw",
+     "on": "col_8.hood",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Slide a clip onto each tube",
+   "note": "From the top, flat pad to the back. When it is in your case, screw each pad to a brace that leans back 10 degrees like the tubes. Without a brace, take care not to knock the tubes.",
+   "moves": [
+    {
+     "add": [
+      "col_1.clip",
+      "col_2.clip",
+      "col_3.clip",
+      "col_4.clip",
+      "col_5.clip",
+      "col_6.clip",
+      "col_7.clip",
+      "col_8.clip"
+     ],
+     "on": "col_1.tube",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fit the power jack",
+   "note": "Solder its leads before you push it into the back of the bay.",
+   "moves": [
+    {
+     "add": "jack",
+     "on": "bay_right",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Wire the 12 V and 5 V sides",
+   "note": "12 V goes from the jack through the fuse to the bus adapter and to the converter's input. Set the converter to 5.0 V with a meter, before you connect its output to the controller's 5 V pin. All grounds join.",
+   "show": [
+    "bus_adapter",
+    "converter",
+    "controller"
+   ]
+  },
+  {
+   "title": "Connect the servos to the controller",
+   "note": "Connect a serial TX and RX of the controller to the adapter, as its own guide says, and plug in the cable from servo 1. The small servo's signal wire goes to a PWM pin, and its power to the converter's 5 V, never to 12 V. Never put 12 V on a controller pin either.",
+   "show": [
+    "bus_adapter",
+    "controller"
+   ]
+  },
+  {
+   "title": "Connect the chip sensors",
+   "note": "Each emitter goes from 5 V through its own 220 Ω resistor to ground. Each receiver goes through its resistor to 3.3 V, never 5 V, and that joint goes to one input of the multiplexer. The multiplexer's output goes to an analog pin, and its select pins to three or four free pins. A phone camera often shows a lit emitter as a faint glow.",
+   "show": [
+    "controller"
+   ]
+  },
+  {
+   "title": "Test each column empty",
+   "note": "With hoods, guards and bands on, and hands clear, move one servo at a time through its half turn. Pull the plug before you touch anything inside. At rest every sensor should read clear. An empty column blocks its beam only at the end of the push, when the pusher covers it. A chip blocks it much earlier, about 12 mm into the push.",
+   "show": [
+    "col_1.arm",
+    "col_1.pusher"
+   ]
+  },
+  {
+   "title": "Close the electronics bay",
+   "note": "Unplug the power first, and tuck the wires in.",
+   "moves": [
+    {
+     "add": [
+      "bay_left",
+      "bay_right"
+     ],
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "screws_e",
+     "on": "base",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Load the chips",
+   "note": "Unplug it first. Pay out ten chips a tube, then fill up to {col_1.tube.chips} a tube. In the $20 column, stop at {main.test_chips} while it has the small servo.",
+   "moves": [
+    {
+     "add": [
+      "chip_1",
+      "chip_2",
+      "chip_3",
+      "chip_4",
+      "chip_5",
+      "chip_6",
+      "chip_7",
+      "chip_8"
+     ],
+     "on": "col_1.module",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    },
+    {
+     "add": [
+      "stack_1",
+      "stack_2",
+      "stack_3",
+      "stack_4",
+      "stack_5",
+      "stack_6",
+      "stack_7",
+      "stack_8"
+     ],
+     "on": "chip_1",
+     "from": [
+      0,
+      0.1736,
+      0.9848
+     ]
+    }
+   ]
+  }
+ ]
+}

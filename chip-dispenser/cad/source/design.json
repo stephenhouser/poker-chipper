@@ -1,0 +1,24 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-22T15:36:00Z"
+ },
+ "title": "Poker chip dispenser",
+ "units": "metric",
+ "couldInjure": true,
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Pay out a buy-in from eight columns"
+  },
+  {
+   "title": "Test push",
+   "about": "Can the servo move a full stack?"
+  },
+  {
+   "title": "Build it",
+   "about": "Print, cut and wire the dispenser"
+  }
+ ]
+}

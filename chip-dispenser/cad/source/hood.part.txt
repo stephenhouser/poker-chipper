@@ -1,0 +1,85 @@
+partdown 2
+part "Hood" {
+  material "PETG"
+  color "#2f7a5a"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param tube_od: length = 44.45 in 43..46 "Outside diameter of the tube"
+  param bore: length = 41.3 in 40..42 "Chip bore"
+  param gate: length = 4.6 in 4..6 "Height of the chip gate"
+  param collar: length = 60 in 45..95 "Height of the collar"
+  param opening: length = 30 in 12..34 "Width of the open front"
+  param sill: length = 9.4 in 8..18 "Height of the opening above the hood's underside"
+  param shaft_x: length = -7.7 in -9..-6 "Shaft position across the column"
+  param eye_x: length = 17.4 in 16..17.6 "Chip sensor, across from the middle"
+  param eye_y: length = -19 in -19.2..-17 "Chip sensor, from the middle of the stack"
+  let z0 = gate
+
+  // The base of the hood closes the chip channel, and its underside is the chip gate.
+  sketch deck_plan on xy(z0) { outline = rect(55.6, 119.5, center: [0, 34.75], corner: [2, 2, 5, 5]) }
+  deck = extrude(deck_plan, 4)
+  // The low front wall holds the lowest chips in line.
+  sketch front_plan on xy(z0) { outline = rect(55.6, 40, center: [0, -5], corner: [2, 2, 0, 0]) }
+  front = extrude(front_plan, 17.4)
+  // The collar holds the tube behind and the clear guard in front.
+  sketch collar_plan on xy(z0) {
+    ring_out = circle(d: 54.6)
+    behind_front = rect(60, 60, center: [0, 1])
+    collar_ring = ring_out & behind_front
+  }
+  collar_body = extrude(collar_plan, collar)
+  // The foot of the collar steps back at 45 degrees, clear of the chip tray.
+  sketch step_side on yz { step_back = polygon([[-36, z0 - 1], [-25, z0 - 1], [-25, z0 + 17.4], [-36, z0 + 28.4]]) }
+  step_cut = cut(step_side, depth: 40, both: true)
+  // Two ribs carry a knock on the tube back to the rear screws.
+  // why: without them the thin deck bends and the front screws tear out.
+  sketch rib_side on yz(13) { rib_line = polygon([[18, z0 + 3], [90, z0 + 3], [90, z0 + 7], [32, z0 + collar - 6], [18, z0 + collar - 6]]) }
+  rib_right = extrude(rib_side, 3.5)
+  sketch rib_side_2 on yz(-13) { rib_line_2 = polygon([[18, z0 + 3], [90, z0 + 3], [90, z0 + 7], [32, z0 + collar - 6], [18, z0 + collar - 6]]) }
+  rib_left = extrude(rib_side_2, 3.5, down: true)
+  bore_cut = hole(deck.bottom, at: [0, 0], d: bore)
+  // why: the half tube stands on a ledge 5 above the gate, so chips never touch its cut end.
+  sketch seat_plan on xy(z0 + collar + 5) {
+    seat = circle(d: tube_od + 0.4)
+  }
+  tube_seat = cut(seat_plan, depth: collar)
+  // The front is open, so the stack shows down to the lowest few chips.
+  // why: the clear guard stands right behind the opening and keeps fingers off the pusher. Never run a column without its guard.
+  frame front_at = place(origin: [0, -40, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch opening_plan on front_at { front_opening = rect(opening, collar, center: [0, z0 + sill + collar / 2], corner: [3, 3, 0, 0]) }
+  open_front = cut(opening_plan, depth: 32)
+  // A groove under the deck gives the top of the 10 mm crank pin room to swing.
+  // why: its roof also stops the pin from climbing out of the arm.
+  sketch pin_groove_plan on xy(z0 + 2) {
+    swing = circle(r: 25.8, center: [shaft_x, 53]) - circle(r: 20.2, center: [shaft_x, 53])
+    swing_side = rect(40, 60, center: [shaft_x + 16, 53])
+    groove = swing & swing_side
+  }
+  pin_groove = cut(pin_groove_plan, depth: 2)
+  frame under_deck = place(origin: [0, 0, z0], z: [0, 0, -1], x: [1, 0, 0])
+  // The emitter of the chip sensor sits lens down in this pocket, straight above the receiver in the housing.
+  // why: its lens is 1 mm up, so chips never rub it.
+  sketch lamp_plan on under_deck { lamp_room = circle(d: 4, center: [eye_x, -eye_y]) }
+  lamp_pocket = cut(lamp_plan, depth: 6.6)
+  // Its wires turn back over the housing's side wall, and go down through the hole there.
+  sketch lamp_wire_plan on under_deck { lamp_wire_room = slot(from: [eye_x, -eye_y], to: [23.2, 10.5], width: 3) }
+  lamp_groove = cut(lamp_wire_plan, depth: 8.6)
+  // Four M3 screws hold the hood on the block.
+  front_screws = hole(front.top, at: [[-23, -20], [23, -20]], d: 3.4, counterbore_d: 6, counterbore_depth: 11.4)
+  back_screws = hole(deck.top.near([0, 70, z0 + 4]), at: [[-23, 86], [23, 86]], d: 3.4)
+  // why: this screw locks the tube and its guard in, so they only come off with a tool.
+  frame lock_out = place(origin: [0, 30, z0 + 23.4], z: [0, 1, 0], x: [1, 0, 0])
+  sketch lock_seat_plan on lock_out { lock_seat = circle(d: 6.6) }
+  lock_flat = cut(lock_seat_plan, depth: 3.1)
+  frame lock = place(origin: [0, 26.9, z0 + 23.4], z: [0, 1, 0], x: [1, 0, 0])
+  sketch lock_plan on lock { lock_pilot = circle(d: 2.6) }
+  lock_hole = cut(lock_plan, depth: 6)
+  frame seat_on = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tube_foot = place(origin: [0, 0, z0 + 5], z: [0, 0, 1], x: [1, 0, 0])
+  frame lamp = place(origin: [eye_x, eye_y, z0 + 1], z: [0, 0, -1], x: [0.564, 0.826, 0])
+  frame s1 = place(origin: [-23, -20, z0 + 6], z: [0, 0, 1])
+  frame s2 = place(origin: [23, -20, z0 + 6], z: [0, 0, 1])
+  frame s3 = place(origin: [-23, 86, z0 + 4], z: [0, 0, 1])
+  frame s4 = place(origin: [23, 86, z0 + 4], z: [0, 0, 1])
+  frame print_bed = place(deck.bottom.near([0, 60, z0]), at: [0, 60])
+}

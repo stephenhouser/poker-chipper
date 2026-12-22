@@ -1,0 +1,26 @@
+partdown 2
+part "Tube band" {
+  material "PETG"
+  color "#d3a94a"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param tube_od: length = 44.45 in 43..46 "Outside diameter of the tube"
+  // Clamps the clear guard to the tube, and needs a tool to take off.
+  sketch ring_plan on xy {
+    outer = circle(d: 51)
+    lug = rect(14, 12, center: [0, 28], corner: 1.5)
+    inner = circle(d: tube_od + 0.3)
+    slit = rect(2, 20, center: [0, 32])
+    outline = outer + lug - inner - slit
+  }
+  ring_body = extrude(ring_plan, 11)
+  rims = chamfer(edges(ring_body.top, ring_body.side(outer)) + edges(ring_body.bottom, ring_body.side(outer)), 0.8)
+  // One M3 screw closes the slit.
+  frame print_bed = place(ring_body.bottom, at: [0, 24])
+  frame right_lug = place(origin: [7, 30, 5.5], z: [1, 0, 0], x: [0, 1, 0])
+  sketch clear_plan on right_lug { clear_hole = circle(d: 3.4) }
+  clear_side = cut(clear_plan, depth: 7)
+  sketch pilot_plan on right_lug { pilot_hole = circle(d: 2.6) }
+  pilot_side = cut(pilot_plan, depth: 13)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

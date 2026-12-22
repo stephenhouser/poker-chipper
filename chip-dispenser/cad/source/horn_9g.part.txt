@@ -1,0 +1,13 @@
+partdown 2
+part "Small servo horn" {
+  color "#f4f4f4"
+  mass 0.4 g
+  bought
+  designation ""
+  // rough: usual single-arm horn; only the 6 mm height is measured.
+  sketch hub_plan on xy(-5.7) { hub_disc = circle(d: 7) }
+  hub = extrude(hub_plan, 5.7)
+  sketch bar_plan on xy(-1.7) { bar_line = slot(from: [0, 0], to: [0, 15.8], width: 5.8, end_width: 4) }
+  bar = extrude(bar_plan, 1.7)
+  frame turn = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

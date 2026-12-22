@@ -1,0 +1,14 @@
+partdown 2
+part "Base screw" {
+  material "304 stainless"
+  color "#c9ccd0"
+  bought
+  designation "ISO 10642 M3 x {length} countersunk screw"
+  param length: length = 12 in 6..20 "Length"
+  // Drawn head up; it goes in from under the plate.
+  sketch half_section on xz { half = polygon([[0, 0], [3, 0], [3, -0.3], [1.5, -1.8], [1.27, -1.9], [1.27, -length], [0, -length]]) }
+  body = revolve(half_section, axis: y)
+  sketch hex_plan on xy { key = ngon(6, across: 2) }
+  key = cut(hex_plan, depth: 1.1)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

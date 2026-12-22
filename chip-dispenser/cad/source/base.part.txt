@@ -1,0 +1,39 @@
+partdown 2
+part "Base plate" {
+  material "6061-T6"
+  color "#b9bec3"
+  made by saw then drill then thread
+  or made by cnc_router, material "Birch plywood"
+  or made by waterjet
+  param columns: count = 8 in 4..12 "Number of columns"
+  param thick: length = 6 in 6..12 "Thickness"
+  let half = columns * 56 / 2
+  let col = formula(t, is: 56 * t - half + 28)
+  // One flat plate ties all the columns, the tray and the bay together.
+  sketch plan on xy { outline = rect(columns * 56 + 8, 281, center: [0, 25.5], corner: 8) }
+  plate = extrude(plan, thick, down: true)
+  // Each housing is held by four screws from below.
+  housing_holes = hole(plate.bottom, at: plot(t, from: 0, to: 4 * columns - 1, count: 4 * columns, at: [col(floor(t / 4)) - 20.6 + 41.2 * (t - 2 * floor(t / 2)), 18.5 - 102.5 * (floor(t / 2) - 2 * floor(t / 4))]), d: 3.4, countersink_d: 6.6)
+  // why: these twelve are spare for now. The tall base for the center collector screws on here later.
+  riser_holes = hole(plate.bottom, at: mirrored([[7, 9.5], [7, -66], [half / 2, 9.5], [half / 2, -66], [half - 6, 9.5], [half - 6, -66]], across: y), d: 3.4, countersink_d: 6.6)
+  // The middle pair holds the shallow tray. The outer ones fit both the shallow tray and the center collector's slopes.
+  tray_middle = hole(plate.bottom, at: mirrored([[28, 36], [28, 97]], across: y), d: 3.4, countersink_d: 6.6)
+  tray_back = hole(plate.bottom, at: mirrored(plot(t, from: 2, to: columns / 2 - 1, count: columns / 2 - 2, at: [56 * t, 36]), across: y), d: 3.4, countersink_d: 6.6)
+  tray_front = hole(plate.bottom, at: mirrored(plot(t, from: 2, to: columns / 2 - 1, count: columns / 2 - 2, at: [56 * t, 97]), across: y), d: 3.4, countersink_d: 6.6)
+  bay_holes = hole(plate.bottom, at: mirrored([[28, -101], [half - 28, -101], [28, -139], [half - 28, -139]], across: y), d: 3.4, countersink_d: 6.6)
+  board_holes = hole(plate.bottom, at: [[-152, -107], [-72, -107], [-152, -133], [-72, -133], [56, -109], [112, -109], [56, -131], [112, -131]], d: 3.4, countersink_d: 6.6)
+  foot_holes = hole(plate.bottom, at: [[28 - half, 75], [half - 28, 75], [28 - half, -120], [half - 28, -120], [0, 75], [0, -120]], thread: "M4")
+  // A chip sorter's frame can bolt on here, behind the bay.
+  dock_holes = hole(plate.top, at: [[28 - half, 157], [-84, 157], [84, 157], [half - 28, 157]], thread: "M5")
+  // Spare for now: the back of the center collector's cup.
+  cup_holes = hole(plate.top, at: [[-72, -96], [72, -96]], thread: "M3")
+  frame a = axis(riser_holes, at: plate.bottom)
+  frame c = axis(tray_back, at: plate.bottom)
+  frame d = axis(tray_front, at: plate.bottom)
+  frame e = axis(bay_holes, at: plate.bottom)
+  frame f = axis(board_holes, at: plate.bottom)
+  frame g = axis(housing_holes, at: plate.bottom)
+  frame m = axis(tray_middle, at: plate.bottom)
+  frame feet = axis(foot_holes, at: plate.bottom)
+  frame dock = axis(dock_holes, at: plate.top)
+}

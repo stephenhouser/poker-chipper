@@ -1,0 +1,44 @@
+partdown 2
+part "Large base" {
+  material "PETG"
+  color "#2f7d5b"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  param columns: count = 4 in 2..4 "Columns this half carries"
+  param height: length = 70 in 25..125 "Height"
+  param wall: length = 3 in 2.4..5 "Wall thickness"
+  param deck: length = 5 in 4..7 "Deck thickness"
+  let long = columns * 56 + 1
+  // One hollow half carries four servo housings. Its open side goes down on the plate.
+  // why: the front stays 0.3 behind the housings, so a falling chip has no ledge to catch on.
+  sketch deck_plan on xy(height) { slab = rect(long - 0.1, 118.6, center: [(long + 0.1) / 2, 34.3]) }
+  top_deck = extrude(deck_plan, deck, down: true)
+  sketch wall_plan on xy {
+    outer = rect(long - 0.1, 118.6, center: [(long + 0.1) / 2, 34.3])
+    inner = rect(long - 0.1 - 2 * wall, 118.6 - 2 * wall, center: [(long + 0.1) / 2, 34.3])
+    ribs = repeat(rect(wall, 118), at: plot(t, from: 1, to: columns - 1, count: columns - 1, at: [56 * t, 34.3]))
+    outline = outer - inner + ribs
+  }
+  walls = extrude(wall_plan, height - 1)
+  // Six posts take the screws from under the plate.
+  let mid = 56 * floor(columns / 2)
+  let post_at = [[7, -9.5], [7, 66], [mid, -9.5], [mid, 66], [columns * 56 - 6, -9.5], [columns * 56 - 6, 66]]
+  sketch post_plan on xy { posts_area = repeat(circle(d: 10), at: post_at) }
+  posts = extrude(post_plan, height - 1)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  inserts = hole(under, at: [[7, 9.5], [7, -66], [mid, 9.5], [mid, -66], [columns * 56 - 6, 9.5], [columns * 56 - 6, -66]], d: 4, depth: 8)
+  // Under each housing, an opening gives room to plug in the servo cables.
+  sketch opening_plan on xy(height + 1) { openings = repeat(rect(40, 56, corner: 4), at: plot(t, from: 0, to: columns - 1, count: columns, at: [28 + 56 * t, 27.25])) }
+  cable_openings = cut(opening_plan, depth: deck + 1)
+  // Servo leads leave at the back, into the electronics bay.
+  sketch lead_plan on xz(-94) { leads = repeat(rect(14, 9, center: [0, 4.5]), at: plot(t, from: 0, to: columns - 1, count: columns, at: [28 + 56 * t, 0])) }
+  lead_ways = cut(lead_plan, depth: 2 * wall + 8, both: true)
+  // Each housing is held by four screws, put in from inside the base.
+  front_screws = hole(top_deck.top, at: plot(t, from: 0, to: 2 * columns - 1, count: 2 * columns, at: [28 + 56 * floor(t / 2) - 20.6 + 41.2 * (t - 2 * floor(t / 2)), -18.5]), d: 3.4)
+  back_screws = hole(top_deck.top, at: plot(t, from: 0, to: 2 * columns - 1, count: 2 * columns, at: [28 + 56 * floor(t / 2) - 20.6 + 41.2 * (t - 2 * floor(t / 2)), 84]), d: 3.4)
+  frame front_heads = axis(front_screws, at: top_deck.end)
+  frame back_heads = axis(back_screws, at: top_deck.end)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Printed upside down, so the walls and posts stand up and need no supports.
+  frame print_bed = place(top_deck.top, at: [56, 80])
+}

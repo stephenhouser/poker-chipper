@@ -1,0 +1,15 @@
+partdown 2
+part "$20 chip" {
+  material "Ceramic" (density: 0.00258 g/mm3)
+  color "#2f7a48"
+  bought
+  designation ""
+  let tall = 3.25
+  sketch chip_plan on xy { disc = circle(d: 39) }
+  chips_body = extrude(chip_plan, tall)
+  sketch spots_0 on xy(0 * tall / 1 + 0.01) { marks_0 = spin(turn(rect(3, 7.5, center: [18.04, 0]), 6 deg), count: 6) }
+  edge_spots_0 = extrude(spots_0, tall / 1 - 0.02)
+  color edge_spots_0 "#2f7a48"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top_face = place(origin: [0, 0, tall], z: [0, 0, 1], x: [1, 0, 0])
+}

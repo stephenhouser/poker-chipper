@@ -1,0 +1,31 @@
+partdown 2
+part "Stack of 25¢ chips" {
+  material "Ceramic" (density: 0.00258 g/mm3)
+  color "#8a2f70"
+  bought
+  designation ""
+  param chips: count = 84 in 20..120 "Chips in the stack"
+  let tall = chips * 3.25
+  sketch chip_plan on xy { disc = circle(d: 39) }
+  chips_body = extrude(chip_plan, tall)
+  sketch spots_0 on xy(0 * tall / 5 + 0.01) { marks_0 = spin(turn(rect(3, 7.5, center: [18.04, 0]), 21 deg), count: 6) }
+  edge_spots_0 = extrude(spots_0, tall / 5 - 0.02)
+  color edge_spots_0 "#8a2f70"
+  sketch spots_1 on xy(1 * tall / 5 + 0.01) { marks_1 = spin(turn(rect(3, 7.5, center: [18.04, 0]), 43 deg), count: 6) }
+  edge_spots_1 = extrude(spots_1, tall / 5 - 0.02)
+  color edge_spots_1 "#8a2f70"
+  sketch spots_2 on xy(2 * tall / 5 + 0.01) { marks_2 = spin(turn(rect(3, 7.5, center: [18.04, 0]), 26 deg), count: 6) }
+  edge_spots_2 = extrude(spots_2, tall / 5 - 0.02)
+  color edge_spots_2 "#8a2f70"
+  sketch spots_3 on xy(3 * tall / 5 + 0.01) { marks_3 = spin(turn(rect(3, 7.5, center: [18.04, 0]), 38 deg), count: 6) }
+  edge_spots_3 = extrude(spots_3, tall / 5 - 0.02)
+  color edge_spots_3 "#8a2f70"
+  sketch spots_4 on xy(4 * tall / 5 + 0.01) { marks_4 = spin(turn(rect(3, 7.5, center: [18.04, 0]), 14 deg), count: 6) }
+  edge_spots_4 = extrude(spots_4, tall / 5 - 0.02)
+  color edge_spots_4 "#8a2f70"
+  // A fine line marks each chip's edge.
+  sketch line_side on xz { edge_lines = repeat(rect(1.2, 0.4), at: plot(t, from: 1, to: chips - 1, count: chips - 1, at: [19.6, 3.25 * t])) }
+  chip_lines = cut(line_side, axis: y)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top_face = place(origin: [0, 0, tall], z: [0, 0, 1], x: [1, 0, 0])
+}

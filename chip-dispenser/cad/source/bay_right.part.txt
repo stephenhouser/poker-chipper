@@ -1,0 +1,33 @@
+partdown 2
+part "Electronics bay, screen side" {
+  material "PETG"
+  color "#6a625c"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param columns: count = 4 in 2..4 "Columns this section spans"
+  param end: count = 1 in 0..1 "1 has the end wall, 0 is open to join another section"
+  let long = columns * 56 - 0.2
+  // The roof carries on the slope of the hoods.
+  sketch side on yz { outline = polygon([[95.2, 0], [95.2, 56], [145, 47.2], [145, 0]], corner: [0, 0, 4, 0]) }
+  block = extrude(side, long)
+  // Hollow, and open at the front for the servo leads.
+  sketch inner on yz(long + 2 - 4.4 * end) { hollow = polygon([[88, -1], [88, 55.5], [142.6, 45.9], [142.6, -1]]) }
+  inside_cut = cut(inner, depth: 260)
+  // Posts take the screws from under the base plate.
+  let far = columns * 56 - 28
+  sketch front_post_plan on xy { front_discs = repeat(circle(d: 9), at: [[28, 101], [far, 101]]) }
+  front_posts = extrude(front_post_plan, 53.3)
+  sketch back_post_plan on xy { back_discs = repeat(circle(d: 9), at: [[28, 139], [far, 139]]) }
+  back_posts = extrude(back_post_plan, 46.8)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  inserts = hole(under, at: [[28, -101], [far, -101], [28, -139], [far, -139]], d: 4, depth: 8)
+  // The window shows the board's own screen.
+  sketch window_plan on xy(60) { screen_view = rect(27, 15, center: [84, 120], corner: 2) }
+  window = cut(window_plan, depth: 30)
+  // The 12 V supply plugs in here.
+  jack_hole = hole(block.back, at: [-150, 20], d: 11.2, depth: 4)
+  frame jack = place(origin: [150, 145, 20], z: [0, 1, 0], x: [1, 0, 0])
+  // Printed roof down, so the posts and walls stand up.
+  frame print_bed = place(block.side(outline.edge[1]), at: [20, 120, 51.6])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

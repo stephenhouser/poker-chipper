@@ -1,0 +1,13 @@
+partdown 2
+part "Crank pin" {
+  material "304 stainless"
+  color "#c9ccd0"
+  bought
+  param length: length = 10 in 8..10 "Length of the dowel"
+  param diameter: length = 4 in 3..5 "Diameter of the dowel"
+  designation "4 x 10 mm steel dowel pin"
+  sketch pin_plan on xy { pin_disc = circle(d: diameter) }
+  pin = extrude(pin_plan, length)
+  ends = chamfer(edges(pin.end) + edges(pin.start), 0.3)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

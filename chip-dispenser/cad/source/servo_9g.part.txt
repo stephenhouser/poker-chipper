@@ -1,0 +1,24 @@
+partdown 2
+part "Small 9 g test servo" {
+  color "#5b86c4"
+  mass 9 g
+  bought
+  designation "9 g micro servo (for testing one column)"
+  let torque_limit = 150 Nmm
+  let speed_limit = 500 deg/s
+  // Heights and tab spacing are from the user's own model; z = 0 is the top of the boss.
+  // rough: the case height below the tabs is the usual SG90 size.
+  sketch case_plan on xy(-4.5) { case_outline = rect(12.2, 22.8, center: [0, -5.65], corner: 0.5) }
+  case = extrude(case_plan, 22.7, down: true)
+  sketch tab_plan on xy(-9) {
+    tab_outline = rect(11.8, 32.4, center: [0, -5.65], corner: 0.5)
+    tab_holes = repeat(circle(d: 2), at: [[0, 8.25], [0, -19.55]])
+    outline = tab_outline - tab_holes
+  }
+  tabs = extrude(tab_plan, 2.5, down: true)
+  sketch boss_plan on xy(-4.5) { bosses = circle(d: 11.6) + circle(d: 5.6, center: [0, -7]) }
+  boss = extrude(boss_plan, 4.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tab_a = place(origin: [0, 8.25, -11.5], z: [0, 0, -1], x: [1, 0, 0])
+  frame tab_b = place(origin: [0, -19.55, -11.5], z: [0, 0, -1], x: [1, 0, 0])
+}

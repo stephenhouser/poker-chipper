@@ -1,0 +1,17 @@
+partdown 2
+part "Infrared receiver" {
+  material "Epoxy" (density: 0.0012 g/mm3)
+  color "#55565c"
+  bought
+  designation "3 mm infrared photodiode or phototransistor, 940 nm"
+  // The lens's tip is at the origin, and the legs point back.
+  sketch lens_plan on xy { lens = circle(d: 3) }
+  lens_body = extrude(lens_plan, 4.3, down: true)
+  round_tip = fillet(edges(lens_body.start), 1.2)
+  sketch rim_plan on xy(-4.3) { rim = circle(d: 3.8) }
+  rim_body = extrude(rim_plan, 1, down: true)
+  sketch leg_plan on xy(-5.3) { legs = repeat(circle(d: 0.5), at: [[-1.1, 0], [1.1, 0]]) }
+  leg_wires = extrude(leg_plan, 2.1, down: true)
+  color leg_wires "#c9ccd0"
+  frame tip = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Horn screw" {
+  material "304 stainless"
+  color "#c9ccd0"
+  bought
+  designation "ISO 10642 M3 x 6 countersunk screw"
+  sketch half_section on xz { half = polygon([[0, 0], [2.9, 0], [1.225, -1.6749999999999998], [1.225, -6], [0, -6]]) }
+  body = revolve(half_section, axis: y)
+  sketch key_plan on xy { key_hex = ngon(6, across: 1.47) }
+  key = cut(key_plan, depth: 1)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

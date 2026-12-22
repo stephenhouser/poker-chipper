@@ -1,0 +1,108 @@
+partdown 2
+part "Servo housing" {
+  material "PETG"
+  color "#6a625c"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  param block_width: length = 55.6 in 54..62 "Width of one column"
+  param channel: length = 40.6 in 40..42 "Width of the chip channel"
+  param gate: length = 4.6 in 4..4.8 "Height of the chip gate"
+  param rail_gap: length = 2.6 in 2.3..3 "Height of the pusher rails above the chip floor"
+  param tilt: angle = 10 in 0..15 "Lean of the chip stacks"
+  param chip_level: length = 66 in 63..80 "Height of the chip floor above its foot"
+  param shaft_x: length = -7.7 in -9..-6 "Shaft position across the column"
+  param eye_x: length = 17.4 in 16..17.6 "Chip sensor, across from the middle"
+  param eye_y: length = -19 in -19.2..-17 "Chip sensor, from the middle of the stack"
+  let c = cos(tilt)
+  let s = sin(tilt)
+  let up = formula(y, z, is: [y * c + z * s, chip_level - y * s + z * c])
+  let lip = up(-25, -4)
+  let front_top = up(-25, gate)
+  let back_top = up(94.5, gate)
+
+  // The housing encloses the servo, and carries the chip floor at a lean.
+  sketch block_side on yz { outline = polygon([[lip[0], 0], lip, front_top, back_top, [back_top[0], 0]]) }
+  block = extrude(block_side, block_width, both: true)
+
+  frame deck = place(origin: [0, 0, chip_level], z: [0, sin(tilt), cos(tilt)], x: [1, 0, 0])
+  frame walls_top = place(origin: [0, gate * s, chip_level + gate * c], z: [0, s, c], x: [1, 0, 0])
+  frame shelf_under = place(origin: [0, -5.6 * s, chip_level - 5.6 * c], z: [0, s, c], x: [1, 0, 0])
+
+  // The bottom chip and the pusher slide in this channel, open at the front.
+  // why: the gate stays under 5 mm, so a fingertip should not fit in from the front.
+  sketch channel_plan on walls_top { slot_area = rect(channel, 119.5, center: [0, 30.25]) }
+  channel_cut = cut(channel_plan, depth: gate)
+  // Two rails over the pusher's edges keep its tail down on the crank pin.
+  // why: they sit in the housing, so the pusher can be plain flat sheet. The 45 degree underside prints without supports.
+  frame rails_back = place(origin: [0, 88 * c, chip_level - 88 * s], z: [0, -c, s], x: [1, 0, 0])
+  let wall_x = channel / 2
+  sketch rails_plan on rails_back {
+    rail_right = polygon([[wall_x + 0.5, rail_gap], [wall_x, rail_gap], [wall_x - (gate - rail_gap) + 0.5, gate - 0.5], [wall_x - (gate - rail_gap) + 0.5, gate], [wall_x + 0.5, gate]])
+    rail_left = polygon([[-wall_x - 0.5, rail_gap], [-wall_x - 0.5, gate], [-wall_x + (gate - rail_gap) - 0.5, gate], [-wall_x + (gate - rail_gap) - 0.5, gate - 0.5], [-wall_x, rail_gap]])
+  }
+  rails = extrude(rails_plan, 48)
+  // Their front ends slope up, so the pusher's tail always slides back under them.
+  sketch rail_lead_side on yz { lead_in = polygon([up(39.5, rail_gap - 0.05), up(47, rail_gap - 0.05), up(41, gate + 0.1), up(39.5, gate + 0.1)]) }
+  rail_lead = cut(rail_lead_side, depth: channel, both: true)
+  // The sloped lip lets a chip tip off once its middle is past the edge.
+  sketch lip_side on yz { wedge = polygon([up(-22.5, 0), up(-22.5, 1), up(-27, 1), up(-27, -7.2)]) }
+  lip_slope = cut(lip_side, depth: channel, both: true)
+  // One roomy bay under the chip floor takes the mount plate and most servos.
+  sketch servo_bay_plan on shelf_under { servo_bay_area = rect(51.2, 68.6, center: [0, 45.7], corner: 3) }
+  servo_bay = cut(servo_bay_plan, depth: 90)
+  // The bay runs straight down to the foot, so the mount plate goes in from below at any height.
+  sketch well_plan on block.bottom { well = rect(51.2, 77.5, center: [0, -27.25], corner: 3) }
+  servo_well = cut(well_plan, depth: max(6, chip_level - 60))
+  // The crank arm sweeps in here, under the pusher.
+  sketch crank_plan on deck {
+    reach = circle(r: 27.3, center: [shaft_x, 53])
+    right_side = rect(40, 80, center: [shaft_x + 8.8, 53])
+    hub_room = circle(r: 11.2, center: [shaft_x, 53])
+    sweep_area = (reach & right_side) + hub_room
+  }
+  crank_pocket = cut(crank_plan, depth: 6)
+  // The bus cable passes from housing to housing.
+  sketch cable_side on yz { cable_window = rect(13, 8, center: [34, max(4, chip_level - 58)]) }
+  cable_way = cut(cable_side)
+  // The leads leave for the electronics bay through the back, at the foot.
+  // why: it is off to one side, clear of the post in the bay behind it.
+  sketch lead_plan on block.back { lead = rect(13, 9, center: [-10.5, 4.5]) }
+  lead_way = cut(lead_plan, depth: 45)
+  // The receiver of the chip sensor sits lens up in this pocket, below the chip floor.
+  // why: it is off to one side, where a waiting chip's round edge curves clear of it, and 1 mm down so chips never rub it.
+  sketch eye_plan on deck { eye_room = circle(d: 4, center: [eye_x, eye_y]) }
+  eye_pocket = cut(eye_plan, depth: 6.6)
+  sketch eye_tail_plan on deck { eye_legs = circle(d: 3.4, center: [eye_x, eye_y]) }
+  eye_tail = cut(eye_tail_plan, depth: 11)
+  // Its wires run down and back into the servo bay, below the mount plate.
+  let down_y = -(0.852 * c - 0.522 * s)
+  let down_z = 0.852 * s + 0.522 * c
+  frame eye_wire_at = place(origin: [eye_x, eye_y * c - 9.5 * s, chip_level - eye_y * s - 9.5 * c], z: [0, down_y, down_z], x: [1, 0, 0])
+  sketch eye_wire_plan on eye_wire_at { eye_wire_room = circle(d: 3.2) }
+  eye_wire = cut(eye_wire_plan, depth: 41)
+  // The emitter's wires come down from the hood through this one.
+  let lamp_y = -(0.568 * c - 0.823 * s)
+  let lamp_z = 0.568 * s + 0.823 * c
+  frame lamp_wire_at = place(origin: [23.2, -10.5 * c + (gate + 2) * s, chip_level + 10.5 * s + (gate + 2) * c], z: [0, lamp_y, lamp_z], x: [1, 0, 0])
+  sketch lamp_wire_plan on lamp_wire_at { lamp_wire_room = circle(d: 3.2) }
+  lamp_wire = cut(lamp_wire_plan, depth: 46)
+  // Pilot holes for the mount plate's four screws.
+  frame shelf_down = place(origin: [0, -5.6 * s, chip_level - 5.6 * c], z: [0, -s, -c], x: [1, 0, 0])
+  sketch plate_screw_plan on shelf_down { plate_pilots = repeat(circle(d: 2.6), at: [[-22.4, -14.6], [22.4, -14.6], [-22.4, -75], [22.4, -75]]) }
+  plate_screws = cut(plate_screw_plan, depth: 7.5)
+  // Heat-set inserts take the screws from inside the large base.
+  foot_inserts = hole(block.bottom, at: [[-20.6, 18.5], [20.6, 18.5], [-20.6, -84], [20.6, -84]], d: 4, depth: 8)
+  // Pilot holes for the four hood screws.
+  sketch hood_screw_plan on walls_top { pilots = repeat(circle(d: 2.6), at: [[-23, -20], [23, -20], [-23, 86], [23, 86]]) }
+  hood_screws = cut(hood_screw_plan, depth: 10)
+
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame eye = place(origin: [eye_x, eye_y * c - 1 * s, chip_level - eye_y * s - 1 * c], z: [0, s, c], x: [1, 0, 0])
+  frame rail = place(origin: [0, 21.2 * c, chip_level - 21.2 * s], z: [0, -c, s], x: [1, 0, 0])
+  frame mount_at = place(origin: [0, -9.2 * s, chip_level - 9.2 * c], z: [0, s, c], x: [1, 0, 0])
+  frame ps_0 = place(origin: [-22.4, 14.6 * c - 9.2 * s, chip_level - 14.6 * s - 9.2 * c], z: [0, -s, -c], x: [1, 0, 0])
+  frame ps_1 = place(origin: [22.4, 14.6 * c - 9.2 * s, chip_level - 14.6 * s - 9.2 * c], z: [0, -s, -c], x: [1, 0, 0])
+  frame ps_2 = place(origin: [-22.4, 75 * c - 9.2 * s, chip_level - 75 * s - 9.2 * c], z: [0, -s, -c], x: [1, 0, 0])
+  frame ps_3 = place(origin: [22.4, 75 * c - 9.2 * s, chip_level - 75 * s - 9.2 * c], z: [0, -s, -c], x: [1, 0, 0])
+  frame print_bed = place(block.bottom, at: [0, -80])
+}

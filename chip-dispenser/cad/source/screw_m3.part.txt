@@ -1,0 +1,16 @@
+partdown 2
+part "M3 screw" {
+  material "360 brass"
+  color "#d3a94a"
+  bought
+  designation "M3 x {length} button head screw"
+  param length: length = 12 in 6..30 "Length"
+  sketch head_plan on xy { head = circle(d: 5.7) }
+  head = extrude(head_plan, 1.65)
+  round_top = fillet(edges(head.end), 1)
+  sketch hex_plan on xy(1.65) { key = ngon(6, across: 2) }
+  key = cut(hex_plan, depth: 1)
+  sketch shank_plan on xy { shank = circle(d: 2.55) }
+  shank = extrude(shank_plan, length, down: true)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

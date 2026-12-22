@@ -1,0 +1,26 @@
+partdown 2
+part "Servo mount plate, small servo" {
+  material "PETG"
+  color "#d3a94a"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param shaft_x: length = -7.7 in -9..-6 "Shaft position across the column"
+  param slot_width: length = 13.1 in 12..14 "Body slot, across"
+  param slot_length: length = 23.4 in 22..25 "Body slot, along"
+  param tab_spacing: length = 27.8 in 26..30 "Spacing of the tab screws"
+  let mid = 53 + 6.05 - slot_length / 2
+  sketch plate_plan on xy { outline = rect(50.6, 67.8, center: [0, 45.7], corner: 3) }
+  plate = extrude(plate_plan, 3.6)
+  // The small servo hangs lower, so this block brings its tabs to the right height.
+  sketch block_plan on plate.bottom { block_outline = rect(slot_width + 6, 37, center: [shaft_x, -mid], corner: 2) }
+  tab_block = extrude(block_plan, 8.8)
+  sketch slot_plan on tab_block.end { body_slot = rect(slot_width, slot_length, center: [shaft_x, -mid]) }
+  body_slot_cut = cut(slot_plan, depth: 9.3)
+  horn_opening = hole(plate.top, at: [shaft_x, 53], d: 13)
+  tab_pilots = hole(tab_block.end, at: [[shaft_x, -(mid + tab_spacing / 2)], [shaft_x, -(mid - tab_spacing / 2)]], d: 1.6, depth: 8)
+  plate_holes = hole(plate.bottom, at: [[-22.4, -14.6], [22.4, -14.6], [-22.4, -75], [22.4, -75]], d: 3.4)
+  frame up = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_at = place(origin: [shaft_x, 53, 0.2], z: [0, 0, 1], x: [1, 0, 0])
+  frame block_screws = axis(plate_holes, at: plate.bottom)
+  frame print_bed = place(plate.top, at: [0, 20])
+}

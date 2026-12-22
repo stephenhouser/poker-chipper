@@ -1,0 +1,20 @@
+partdown 2
+part "Bus servo adapter" {
+  color "#4a78a8"
+  mass 15 g
+  bought
+  designation "Waveshare Bus Servo Adapter (A), or another TTL half-duplex servo bus adapter"
+  // rough: outline 42 x 33 is assumed; measure yours. It is tied down, so its holes don't matter.
+  sketch board_plan on xy { outline = rect(42, 33, corner: 1.5) }
+  board = extrude(board_plan, 1.6)
+  sketch bus_plan on board.top { bus_sockets = repeat(rect(8, 6), at: [[-10, -12], [2, -12]]) }
+  sockets = extrude(bus_plan, 7)
+  color sockets "#efe6cf"
+  sketch power_plan on board.top { power_block = rect(10, 9, center: [-14, 10]) }
+  power = extrude(power_plan, 10)
+  color power "#5f9e6e"
+  sketch chip_plan on board.top { chip_block = rect(7, 7, center: [8, 4]) }
+  chip = extrude(chip_plan, 1.4)
+  color chip "#555555"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Servo screw" {
+  material "304 stainless"
+  color "#c9ccd0"
+  bought
+  designation "M3 x 10 pan head screw for plastic"
+  sketch head_plan on xy { head = circle(d: 6) }
+  head = extrude(head_plan, 2)
+  sketch shank_plan on xy { shank = circle(d: 2.55) }
+  shank = extrude(shank_plan, 10, down: true)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

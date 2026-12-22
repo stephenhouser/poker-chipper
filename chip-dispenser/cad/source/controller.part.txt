@@ -1,0 +1,17 @@
+partdown 2
+part "Heltec board" {
+  color "#f0f0ea"
+  mass 12 g
+  bought
+  designation "Heltec WiFi LoRa 32 V2"
+  // rough: outline 50.2 x 25.5; measure your own board.
+  sketch board_plan on xy { outline = rect(50.2, 25.5, corner: 1) }
+  board = extrude(board_plan, 1.6)
+  sketch screen_plan on board.top { glass = rect(27, 15) }
+  screen = extrude(screen_plan, 2.6)
+  color screen "#56657a"
+  sketch usb_plan on board.top { socket = rect(6, 8, center: [-22, 0]) }
+  usb = extrude(usb_plan, 2.6)
+  color usb "#c9ccd0"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

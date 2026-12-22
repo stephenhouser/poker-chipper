@@ -1,0 +1,13 @@
+partdown 2
+part "Rubber foot" {
+  material "TPU"
+  color "#5a5a5a"
+  bought
+  designation "Rubber foot, 16 x 8 mm, with M4 x 6 stud"
+  sketch plan on xy { disc = circle(d: 16) }
+  pad = extrude(plan, 8)
+  soft = fillet(edges(pad.end), 1.5)
+  sketch stud_plan on xy { stud_disc = circle(d: 3.2) }
+  stud = extrude(stud_plan, 5.5, down: true)
+  frame top_face = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

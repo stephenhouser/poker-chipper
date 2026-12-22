@@ -1,0 +1,27 @@
+partdown 2
+part "Servo mount plate" {
+  material "PETG"
+  color "#d3a94a"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param shaft_x: length = -7.7 in -9..-6 "Shaft position across the column"
+  param hole_across: length = 20.5 in 8..24 "Servo holes, across"
+  param hole_near: length = 8.3 in 5..20 "Servo holes, from the shaft"
+  param hole_far: length = 29 in 20..45 "Servo holes, far pair"
+  param opening: length = 20.8 in 12..21 "Opening for the horn"
+  // This plate is the only part shaped to the servo's case. Another servo needs a new plate and crank arm.
+  sketch plate_plan on xy { outline = rect(50.6, 67.8, center: [0, 45.7], corner: 3) }
+  plate = extrude(plate_plan, 3.6)
+  horn_opening = hole(plate.top, at: [shaft_x, 53], d: opening)
+  // Room for the raised label on the servo's face.
+  sketch label_plan on plate.bottom { label_room = rect(15, 21.4, center: [shaft_x, -29.5], corner: 1) }
+  label_pocket = cut(label_plan, depth: 1.2)
+  // rough: M2 screws are assumed; the drawing gives the hole positions but not their size.
+  servo_holes = hole(plate.top, at: [[shaft_x - hole_across / 2, 53 - hole_near], [shaft_x + hole_across / 2, 53 - hole_near], [shaft_x - hole_across / 2, 53 - hole_far], [shaft_x + hole_across / 2, 53 - hole_far]], d: 2.3, countersink_d: 4.2)
+  plate_holes = hole(plate.bottom, at: [[-22.4, -14.6], [22.4, -14.6], [-22.4, -75], [22.4, -75]], d: 3.4)
+  frame up = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_at = place(origin: [shaft_x, 53, 2.6], z: [0, 0, 1], x: [1, 0, 0])
+  frame case_screws = axis(servo_holes, at: plate.top)
+  frame block_screws = axis(plate_holes, at: plate.bottom)
+  frame print_bed = place(plate.top, at: [0, 45])
+}

@@ -1,0 +1,19 @@
+partdown 2
+part "Shallow tray half" {
+  material "PETG"
+  color "#2f7a5a"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  param tray_width: length = 224 in 216..228 "Width of one half"
+  param rear: length = 42 in 30..46 "Height at the back of the slope"
+  // Chips land on the slope and slide to the scooped front.
+  sketch side on yz { outline = path([-26.6, 0], line([-26.6, rear]), line([-66, 9]), spline([[-78, 5], [-92, 9], [-103, 24]], smooth: start), arc([-111, 20], radius: 4.6, way: ccw), line([-112, 0])) }
+  floor_half = extrude(side, tray_width)
+  // The end wall keeps chips in, and drops to a low front.
+  sketch wall_side on yz(tray_width - 3.5) { outline = path([-26.6, 0], line([-26.6, 66]), line([-34, 66]), spline([[-60, 50], [-88, 34], [-108, 24.4]]), line([-112, 0])) }
+  end_wall = extrude(wall_side, 3.5)
+  // Inserts for screws from under the base plate.
+  inserts = hole(floor_half.bottom, at: [[28, 36], [112, 36], [168, 36], [28, 97], [112, 97], [168, 97]], d: 4, depth: 7)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(floor_half.bottom, at: [100, 70])
+}

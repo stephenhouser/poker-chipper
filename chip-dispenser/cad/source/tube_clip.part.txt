@@ -1,0 +1,26 @@
+partdown 2
+part "Tube clip" {
+  material "PETG"
+  color "#d3a94a"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param tube_od: length = 44.45 in 43..46 "Outside diameter of the tube"
+  param reach: length = 34 in 34..60 "Middle of the tube to the face of the brace"
+  // Slides down over the back half of the tube. Its flat pad screws to a brace in the case.
+  // why: the two lips cover only the tube's cut edges, so chips still lift out at the front.
+  sketch plan on xy {
+    outer = circle(d: 50.4)
+    pad = rect(24, reach - 12, center: [0, 12 + (reach - 12) / 2], corner: 1.5)
+    room = circle(d: tube_od + 0.4) & rect(60, 60, center: [0, 29.7])
+    bore = circle(d: 41.6)
+    front_gap = rect(60, 40, center: [0, -22])
+    outline = outer + pad - room - bore - front_gap
+  }
+  body = extrude(plan, 16)
+  frame back = place(origin: [0, reach, 8], z: [0, 1, 0], x: [1, 0, 0])
+  // Takes a heat-set insert for the M3 screw through the brace.
+  sketch insert_plan on back { insert_hole = circle(d: 4) }
+  insert = cut(insert_plan, depth: 8)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 28])
+}

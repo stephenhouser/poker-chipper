@@ -1,0 +1,26 @@
+partdown 2
+part "Crank arm, small servo" {
+  material "PETG"
+  color "#d3a94a"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param throw: length = 23 in 21..23.5 "Crank radius, half the push"
+  param pin_hole: length = 3.9 in 3.7..4.2 "Hole for the 4 mm dowel"
+  // Drops over the small servo's own horn; the pusher above keeps it down.
+  sketch arm_plan on xy(-1.8) { arm_line = slot(from: [0, 0], to: [0, throw], width: 13, end_width: 7.8) }
+  arm = extrude(arm_plan, 4.2)
+  middle = hole(arm.top, at: [0, 0], d: 7.6)
+  sketch horn_plan on arm.bottom { horn_room = slot(from: [0, 0], to: [0, -16.2], width: 6.2, end_width: 4.4) }
+  horn_pocket = cut(horn_plan, depth: 1.9)
+  // A steel dowel presses in from above, and stops on a thin floor.
+  // why: the floor and the hood trap the pin, so it can't leave its hole even if the grip loosens.
+  sketch pin_plan on arm.top { pin_room = circle(d: pin_hole, center: [0, throw]) }
+  pin_hole_cut = cut(pin_plan, depth: 3.6)
+  // The slit lets the end flex, so it grips the dowel without cracking.
+  sketch slit_plan on arm.top { slit = rect(0.8, 6, center: [0, throw + 3]) }
+  grip_slit = cut(slit_plan, depth: 3.6)
+  frame turn = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip = place(origin: [0, throw, 3], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_seat = place(origin: [0, throw, -1.2], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(arm.bottom, at: [0, -19])
+}

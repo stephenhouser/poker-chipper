@@ -1,0 +1,16 @@
+partdown 2
+part "5 V converter" {
+  color "#4a78a8"
+  mass 12 g
+  bought
+  designation "12 V to 5 V step-down converter, 2 A or more, 43 x 21 mm (LM2596 type)"
+  sketch board_plan on xy { outline = rect(43, 21) }
+  board = extrude(board_plan, 1.6)
+  sketch coil_plan on board.top { coil_block = rect(12, 12, center: [4, 0], corner: 3) }
+  coil = extrude(coil_plan, 7)
+  color coil "#5a5a5a"
+  sketch cap_plan on board.top { cans = repeat(circle(d: 8), at: [[-15, 0], [16.5, 0]]) }
+  capacitors = extrude(cap_plan, 11)
+  color capacitors "#c9ccd0"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
