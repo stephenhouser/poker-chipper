@@ -1,0 +1,14 @@
+partdown 2
+part "Electronics cover" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  color "#ece4d2"
+  made by saw then drill then coat
+  or made by cnc_router then coat
+  param thick: length = 6 in 5..6.5 "Plywood thickness"
+  // Closes the top of the electronics compartment. Its top is level with the divider, so the clear lid lies flat on both.
+  sketch plan on xy(360 - thick) { outline = rect(114, 96.5, center: [307.578, 59.25], corner: 2) }
+  board = extrude(plan, thick)
+  // why: one finger lifts it out. Heat leaves by the vents in the back, not through here.
+  finger_hole = hole(board.top, at: [[307.578, 59.25]], d: 25.4)
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

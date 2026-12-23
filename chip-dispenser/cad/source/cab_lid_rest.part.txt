@@ -3,8 +3,11 @@ part "Lid rest" {
   material "Poplar" (density: 0.00046 g/mm3)
   color "#cdb98c"
   made by saw
+  param top: length = 360 in 340..360 "Height of its top"
+  param run: length = 65 in 40..80 "Length"
+  param middle: length = 72 in 60..76 "Middle, front to back"
   // why: only 3/8 in thick, so the end tubes clear it when the machine slides in or out.
-  sketch plan on xy(340.95) { outline = rect(9.525, 65, center: [0, 72]) }
+  sketch plan on xy(top - 19.05) { outline = rect(9.525, run, center: [0, middle]) }
   stick = extrude(plan, 19.05)
   frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -5,13 +5,13 @@ Eight-column poker chip dispenser for 39 x 3.25 mm chips, with an infrared chip 
 This folder always holds the current version. Older versions are in git.
 
 **Live design:** https://claude.ai/artifact/FL11Xjt4yWV81ENhaLYCUu
-The live design is the master copy. These files are exports and do not update by themselves. This export matches "Thinner cabinet, no machine deck" in its Version history, from 2026-12-22.
+The live design is the master copy. These files are exports and do not update by themselves. This export matches "Cover the electronics" in its Version history, from 2026-12-22.
 
 ## The design
 
 - Cabinet: 24.9 in wide, 9.5 in deep and 15.5 in tall with its feet. About 2.0 kg of PETG plus supports for the printed parts.
 - The printed parts screw straight to the wood base. The window leans back 10 degrees with the tubes, the clear lid lifts off for filling, and the tray sticks out in front.
-- The electronics sit behind the control panel, which is blank for now.
+- The electronics sit behind the control panel, which is blank for now. A loose wood cover closes the top of that compartment, under the clear lid.
 - Columns: one 25c, four $1, two $5, one $20. 85 chips per tube, enough for 20 buy-ins.
 - Buy-ins: $20 is 4 x 25c, 14 x $1 and 1 x $5. $40 is the same with 5 x $5.
 - Columns 1-7 use the Waveshare ST3215-HS (12 V serial bus).

@@ -14,7 +14,7 @@
   },
   {
    "name": "1/4 in (6 mm) birch plywood",
-   "note": "One 1 x 2 ft piece, for the control panel, with a 9-1/4 x 8-1/4 in piece left over for the drilling template"
+   "note": "One 1 x 2 ft piece, for the control panel and the electronics cover, with a 9-1/4 x 8-1/4 in piece left over for the drilling template"
   },
   {
    "name": "1/4 in clear cast acrylic",
@@ -28,7 +28,7 @@
    "name": "Wood glue"
   },
   {
-   "name": "Clear finish, and paint for the control panel"
+   "name": "Clear finish, and paint for the control panel and the electronics cover"
   },
   {
    "name": "PETG filament",
@@ -278,7 +278,8 @@
     "cab_block.part",
     "cab_cleat.part",
     "cab_lid_rest.part",
-    "cab_panel.part"
+    "cab_panel.part",
+    "cab_cover.part"
    ],
    "steps": [
     {
@@ -290,7 +291,8 @@
     {
      "title": "Drill the small parts",
      "by": "drill",
-     "with": "cordless"
+     "with": "cordless",
+     "note": "The electronics cover gets one 1 in finger hole, in its middle."
     }
    ]
   }
@@ -1658,7 +1660,7 @@
   },
   {
    "title": "Brace the tubes",
-   "note": "Screw the clips to the brace first. Then clamp the two blocks in front of its ends, against the left side and the divider, notches toward the tubes, and glue them there. That way they take the tubes' real lean. Then drive the four end screws. Last, glue the two lid rests on, level with the divider.",
+   "note": "Screw the clips to the brace first. Then clamp the two blocks in front of its ends, against the left side and the divider, notches toward the tubes, and glue them there. That way they take the tubes' real lean. Then drive the four end screws. Last, glue the short rest to the left side, level with the divider's top. Glue the two longer ones each side of the electronics, lower by the thickness of your 6 mm plywood.",
    "moves": [
     {
      "add": "brace",
@@ -1718,6 +1720,12 @@
     {
      "add": "rest_right",
      "on": "side_right",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "rest_divider",
+     "on": "divider",
      "from": "+z",
      "glue": true
     }
@@ -1851,8 +1859,19 @@
    ]
   },
   {
+   "title": "Drop in the electronics cover",
+   "note": "It lies on its two rests with no screws or glue. To lift it out, take off the clear lid and hook a finger in the hole. Unplug the 12 V supply first. Keep the six vents in the back clear, since that is how the heat gets out.",
+   "moves": [
+    {
+     "add": "cover",
+     "on": "rest_divider",
+     "from": "+z"
+    }
+   ]
+  },
+  {
    "title": "Set the lid on",
-   "note": "It rests on the window, the divider and two small rests, and nothing holds it down. Lift it off by the two finger holes. Take the lid off and the chips out before you move the cabinet, and lift it by the base, never by the tray or the tubes. The cabinet is thin and tall, so stand it against a wall, or screw it to the table through the base.",
+   "note": "It rests on the window, the divider, the electronics cover and one small rest, and nothing holds it down. Lift it off by the two finger holes. Take the lid off and the chips out before you move the cabinet, and lift it by the base, never by the tray or the tubes. The cabinet is thin and tall, so stand it against a wall, or screw it to the table through the base.",
    "moves": [
     {
      "add": "lid",
