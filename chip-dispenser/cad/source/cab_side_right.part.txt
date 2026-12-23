@@ -19,7 +19,7 @@ part "Right side frame" {
   pocket_cut = cut(pocket_side, depth: pocket)
   // Pilots for the six brass screws. They stop inside the wood.
   sketch pilot_side on outside { pilots = repeat(circle(d: 2.2), at: [[-29.746, 24.000], [84.000, 24.000], [84.000, 344.000], [26.679, 344.000], [-1.533, 184.000], [84.000, 184.000]]) }
-  pane_pilots = cut(pilot_side, depth: pocket + 10.4)
+  pane_pilots = cut(pilot_side, depth: pocket + 9.5)
   frame pane_at = place(origin: [365.125 + ply - pocket, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,11 +1,13 @@
-# Chip Dispenser
+# Chip Dispenser, v4
 
 Eight-column poker chip dispenser for 39 x 3.25 mm chips, with an infrared chip sensor in every column and a wood and acrylic cabinet in the style of a small vending machine.
 
 This folder always holds the current version. Older versions are in git.
 
+**Rebuilding it?** Start with the [design spec](spec/README.md). It covers each part in its own file, with every size, fastener, setting and reason, and doesn't need the 3D files.
+
 **Live design:** https://claude.ai/artifact/FL11Xjt4yWV81ENhaLYCUu
-The live design is the master copy. These files are exports and do not update by themselves. This export matches "Round the pusher front" in its Version history, from 2026-12-22.
+The live design is the master copy. These files are exports and do not update by themselves. This export matches "v4: cabinet and chip cradle" in its Version history, from 2026-12-22.
 
 ## The design
 
@@ -36,6 +38,7 @@ Room light and dust could upset the readings, more so with clear sides and a cle
 
 ## Folders
 
+- `spec`: the v4 design spec. [Requirements](spec/01-requirements.md), [column](spec/02-dispenser-column.md), [tubes](spec/03-tubes-and-clips.md), [tray](spec/04-chip-tray.md), [cabinet](spec/05-cabinet.md), [electronics](spec/06-electronics.md), [firmware](spec/07-firmware.md), [assembly](spec/08-assembly.md), [tests and open issues](spec/09-tests-and-open-issues.md), [history and options](spec/10-history-and-options.md).
 - `cad`: two STEP files. `dispenser_printed_parts.step` has the printed parts in place, and `dispenser_with_cabinet.step` adds the wood and acrylic. `cad/source` has the design's own text files, for git to compare and as a backup. It leaves out the generated `.mesh.txt` files.
 - `cabinet`: a DXF for each wood and acrylic part, the drilling template for the base, and `CUT_LIST.md`.
 - `print/test-column-pla`: the $20 column. `test_column_PLA.3mf` has everything, with the one-piece tube. The housing, tube holder and tube are also there as single files.

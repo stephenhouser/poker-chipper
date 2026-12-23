@@ -676,7 +676,7 @@
   },
   {
    "title": "Fit the small servo to its plate",
-   "note": "From below, with its shaft toward the back. Screw on its own horn at the rest position, pointing to the front, and drop the arm over it, pin to the back.",
+   "note": "From below, with its shaft toward the back. Screw on its own horn at the rest position, pointing to the back, and drop the arm over it, pin to the back too.",
    "moves": [
     {
      "add": "col_8.servo_9g",
