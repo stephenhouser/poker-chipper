@@ -5,7 +5,7 @@ Eight-column poker chip dispenser for 39 x 3.25 mm chips, with an infrared chip 
 This folder always holds the current version. Older versions are in git.
 
 **Live design:** https://claude.ai/artifact/FL11Xjt4yWV81ENhaLYCUu
-The live design is the master copy. These files are exports and do not update by themselves. This export matches "Cover the electronics" in its Version history, from 2026-12-22.
+The live design is the master copy. These files are exports and do not update by themselves. This export matches "Round the pusher front" in its Version history, from 2026-12-22.
 
 ## The design
 
@@ -16,6 +16,7 @@ The live design is the master copy. These files are exports and do not update by
 - Buy-ins: $20 is 4 x 25c, 14 x $1 and 1 x $5. $40 is the same with 5 x $5.
 - Columns 1-7 use the Waveshare ST3215-HS (12 V serial bus).
 - Column 8 ($20) uses the small 9 g test servo (5 V, PWM). Never connect it to 12 V. Start with 10 chips, stop at 40.
+- The pusher is flat on both sides, for cutting from 3/32 in acetal later. Its front edge is hollowed to a 40 mm circle, which keeps the chip centered.
 - Crank pins are 4 x 10 mm steel dowels.
 - A 1x3 across the back of the cabinet braces all eight tubes by their clips.
 - 52 M3 x 25 countersunk screws hold the printed parts, from under the base.
@@ -46,7 +47,7 @@ The plates have supports on where needed. The STLs carry no settings: the housin
 
 ## If you printed v2
 
-That was `Poker Chipper v2` in the first commit. Only the servo housing and tube holder changed since, and they go together. The electronics bay is no longer used. Everything else still fits. The v2 housing has no opening at the back for the servo cables.
+That was `Poker Chipper v2` in the first commit. The servo housing and tube holder changed since, and they go together. The pusher has a new hollow front edge, but the old one still fits. The electronics bay is no longer used. Everything else still fits. The v2 housing has no opening at the back for the servo cables.
 
 ## Before using it
 

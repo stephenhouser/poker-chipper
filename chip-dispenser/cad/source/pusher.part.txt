@@ -7,10 +7,19 @@ part "Pusher" {
   or made by machine, material "Acetal"
   param thick: length = 2.4 in 2..2.5 "Thickness, matches 3/32 inch acetal sheet"
   param width: length = 40 in 38..40.2 "Width"
+  param cradle: length = 40 in 39.4..44 "Circle of the chip cradle, 1 mm wider than a chip"
+  param nose: length = 2.4 in 0..4 "Depth of the chip cradle"
   let axis_x = -7.7
   // Flat on both faces, so it can be cut from sheet. The rails in the housing hold its tail down.
   // The plate pushes the bottom chip and holds up the rest of the stack.
-  sketch plate_plan on xy { outline = rect(width, 64, center: [0, 32], corner: 1) }
+  // Its front edge is hollowed to the curve of a chip, which keeps the chip centered as it slides out.
+  // why: the hollow's middle stays on the old straight edge, so the chip's travel is the same. The nose slopes back at the sides to stay out of the sensor's beam.
+  sketch plate_plan on xy {
+    straight = rect(width, 64, center: [0, 32], corner: 1)
+    nose_block = polygon([[-15.5, 1], [-11.5, -nose], [11.5, -nose], [15.5, 1]])
+    chip_curve = circle(d: cradle, center: [0, -cradle / 2])
+    outline = straight + nose_block - chip_curve
+  }
   plate = extrude(plate_plan, thick)
   // The crank pin turns in this cross slot.
   sketch slot_plan on plate.top { slot_area = slot(from: [axis_x - 0.6, 54.8], to: [axis_x + 23.6, 54.8], width: 4.4) }

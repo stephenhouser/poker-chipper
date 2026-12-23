@@ -11,7 +11,7 @@
  "partMaterial": "PETG",
  "partMade": {
   "formedBy": "",
-  "others": "d1t7xw3l2166136261:0e734,1kgny,1w6y6,2vabk,33ng9,4h9r5,57yau,5gjkq,67y1y mio7g tntfp 0.009 10800 0 0 -5.7 -19.6,6thxp,7si39,8z7rz,8zznx,b7u3o,cie9w,cocjv,crd24,d1avi,d2b8b,dstku,eebvy,f2jjq,ftixl,g68r9 gkh44 qn0q8 0.0594 49200 112 -188.3 0.2 4.2,gclia,hmkbk,hpl4a,i9bri,iotmi,iw5e0,jui1l,kz0j2,myuta,mzuct,ny4rz,o58qr,pluzk,qls5a,r17t0,rbdwh,rj7m9,sklie,tc0am,tpyow,ueupw,v0653,v12dt,v46oo,w3ryk,w4pgs kjha3 ncdpi 0.0004 850 0 0 7.1 -2.8,xh8nq,y6p3d,ye3zp,yusb8,z1n65,z6smz",
+  "others": "d143t6kn2166136261:0e734,1kgny,1w6y6,2vabk,33ng9,4h9r5,57yau,5gjkq,67y1y mio7g tntfp 0.009 10800 0 0 -5.7 -19.6,6thxp,7si39,8z7rz,8zznx,b7u3o,cie9w,cocjv,crd24,d1avi,d2b8b,dstku,eebvy,f2jjq,ftixl,g68r9 zz0l2 qn0q8 0.0602 51000 112 -188.3 -1 4.2,gclia,hmkbk,hpl4a,i9bri,iotmi,iw5e0,jui1l,kz0j2,myuta,mzuct,ny4rz,o58qr,pluzk,qls5a,r17t0,rbdwh,rj7m9,sklie,tc0am,tpyow,ueupw,v0653,v12dt,v46oo,w3ryk,w4pgs kjha3 ncdpi 0.0004 850 0 0 7.1 -2.8,xh8nq,y6p3d,ye3zp,yusb8,z1n65,z6smz",
   "touchedWhenRun": [1,0]
  },
  "partBox": [
